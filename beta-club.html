@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beta Club – McCreary Central High School</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0A0A0A', /* Beta Black */
+            gold:    '#D4A017', /* Beta Gold */
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .section-panel { display: none; }
+    .section-panel.active { display: block; }
+    .card { transition: box-shadow 0.2s, transform 0.2s; }
+    .card:hover { box-shadow: 0 10px 25px rgba(0,0,0,0.12); transform: translateY(-2px); }
+    input:focus, select:focus, textarea:focus { outline: none; box-shadow: 0 0 0 2px #D4A01755; border-color: #D4A017; }
+    .accordion-body { display: none; }
+    .accordion-body.open { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 0.3s ease; }
+    .spotlight {
+      background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(212,160,23,0.28) 0%, transparent 70%),
+                  linear-gradient(160deg, #0A0A0A 0%, #1f1a0c 100%);
+    }
+  </style>
+</head>
+<body class="bg-white text-zinc-900 min-h-screen flex flex-col">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-primary text-white py-2 px-4 flex items-center justify-between gap-4 text-xs font-medium">
+    <p class="truncate">
+      2024-2025 KY Summative Assessment Results&nbsp;|&nbsp;Proficient Reading: 41%&nbsp;|&nbsp;Distinguished Reading: 28%&nbsp;|&nbsp;Proficient Math: 34%&nbsp;|&nbsp;Distinguished Math: 22%
+    </p>
+    <a href="https://kyschoolreportcard.com" target="_blank"
+       class="shrink-0 bg-gold text-primary font-bold text-[10px] uppercase tracking-wider px-3 py-1 hover:bg-white hover:text-primary transition-colors">
+      See All Results
+    </a>
+  </div>
+
+  <!-- Header -->
+  <header class="px-4 md:px-8 py-5 flex flex-col md:flex-row justify-between items-center bg-white gap-4 border-b border-zinc-100">
+    <div class="flex items-center gap-5">
+      <div class="w-16 h-16 bg-primary/10 rounded-full border-2 border-primary flex items-center justify-center shrink-0">
+        <span class="text-primary font-bold text-lg tracking-tighter">MC</span>
+      </div>
+      <div>
+        <h1 class="text-xl md:text-2xl font-bold text-zinc-900">McCreary Central High School</h1>
+        <p class="text-primary text-sm italic font-medium">A Great Place to Learn</p>
+      </div>
+    </div>
+    <button onclick="showSection('signup'); setTimeout(()=>document.getElementById('signup-anchor').scrollIntoView({behavior:'smooth'}),50)"
+       class="bg-gold text-primary font-bold text-xs uppercase tracking-wider px-5 py-2.5 hover:opacity-90 transition-opacity">
+      Apply Now
+    </button>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="bg-primary sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <ul class="flex items-center justify-center overflow-x-auto">
+        <li><a href="#" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">Academics</a></li>
+        <li><a href="#" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">Students</a></li>
+        <li><a href="#" class="block px-4 py-4 text-white/100 bg-white/10 font-bold text-[11px] tracking-widest uppercase whitespace-nowrap border-b-2 border-gold">Clubs &amp; Activities</a></li>
+        <li><a href="#" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">Directory</a></li>
+        <li><a href="https://www.mccreary.k12.ky.us/" target="_blank" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">District</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Breadcrumb -->
+  <div class="bg-zinc-50 border-b border-zinc-200 px-4 md:px-8 py-3">
+    <div class="max-w-7xl mx-auto">
+      <nav class="flex items-center gap-2 text-xs text-zinc-500">
+        <a href="#" class="text-primary hover:underline">Home</a>
+        <span>/</span>
+        <a href="#" class="text-primary hover:underline">Clubs &amp; Activities</a>
+        <span>/</span>
+        <span class="text-zinc-700 font-medium">Beta Club</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="relative overflow-hidden spotlight py-16 px-4 md:px-8">
+    <div class="relative max-w-7xl mx-auto text-white text-center">
+      <div class="inline-flex items-center gap-2 bg-gold text-primary px-3 py-1 text-xs font-bold uppercase tracking-widest mb-4 rounded">
+        <span>★</span> Clubs &amp; Activities
+      </div>
+      <h2 class="text-4xl md:text-6xl font-bold mb-3 tracking-tight">Beta Club</h2>
+      <p class="text-white/80 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+        Let us lead by serving others. National Beta recognizes high-achieving McCreary Central students for academic excellence, character, leadership, and service.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-6 mt-8 mb-10">
+        <div class="text-center">
+          <div class="text-3xl font-bold text-gold">3.5+</div>
+          <div class="text-white/70 text-xs uppercase tracking-wider mt-1">GPA Required</div>
+        </div>
+        <div class="w-px bg-white/20 hidden sm:block"></div>
+        <div class="text-center">
+          <div class="text-3xl font-bold text-gold">60+</div>
+          <div class="text-white/70 text-xs uppercase tracking-wider mt-1">Active Members</div>
+        </div>
+        <div class="w-px bg-white/20 hidden sm:block"></div>
+        <div class="text-center">
+          <div class="text-3xl font-bold text-gold">$25</div>
+          <div class="text-white/70 text-xs uppercase tracking-wider mt-1">Annual Dues</div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button id="tab-about" onclick="showSection('about')"
+          class="tab-btn px-6 py-3 font-bold text-sm uppercase tracking-wider rounded bg-gold text-primary">
+          About
+        </button>
+        <button id="tab-events" onclick="showSection('events')"
+          class="tab-btn px-6 py-3 font-bold text-sm uppercase tracking-wider rounded text-white border border-white/30"
+          style="background-color:rgba(255,255,255,0.15)">
+          Events &amp; Service
+        </button>
+        <button id="tab-members" onclick="showSection('members')"
+          class="tab-btn px-6 py-3 font-bold text-sm uppercase tracking-wider rounded text-white border border-white/30"
+          style="background-color:rgba(255,255,255,0.15)">
+          Officers &amp; Sponsors
+        </button>
+        <button id="tab-signup" onclick="showSection('signup'); setTimeout(()=>document.getElementById('signup-anchor').scrollIntoView({behavior:'smooth'}),50)"
+          class="tab-btn px-6 py-3 font-bold text-sm uppercase tracking-wider rounded text-white border border-white/30"
+          style="background-color:rgba(255,255,255,0.15)">
+          Apply
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 md:px-8 py-12">
+
+    <!-- ===== ABOUT ===== -->
+    <section id="panel-about" class="section-panel active fade-in">
+      <div class="mb-8">
+        <h3 class="text-2xl font-bold text-zinc-900 mb-1">About Beta Club</h3>
+        <div class="h-1 w-16 rounded bg-gold"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-5 text-zinc-700 leading-relaxed">
+          <p>
+            The McCreary Central Beta Club is a chapter of the National Beta Organization, the nation's largest independent, non-profit, educational youth honor society. Beta recognizes outstanding academic achievement and challenges members to develop their character, leadership, and willingness to serve.
+          </p>
+          <p>
+            Members participate in chapter service projects, fundraisers, Beta Convention competitions in academics and the arts, and leadership opportunities at the state and national level.
+          </p>
+          <p>
+            Earning membership in Beta is one of the most respected academic honors a McCreary Central student can receive — and it stays on your transcript and resumé long after graduation.
+          </p>
+
+          <div class="mt-8">
+            <h4 class="text-lg font-bold text-zinc-900 mb-4">What We Do</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">📚</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Academic Excellence</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Maintain a 3.5+ GPA and good standing each semester.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">🤝</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Community Service</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">10+ service hours per year benefiting McCreary County.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">🏆</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Beta Convention</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">State &amp; national competitions in 50+ academic and arts categories.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">🎓</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Scholarships</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Eligibility for National Beta and local Beta scholarships.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">📣</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Leadership</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Run for chapter office or lead a service committee.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">🌟</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Honor Cord</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Wear the gold &amp; black Beta cord at graduation.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-5">
+          <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+            <div class="bg-primary px-5 py-3">
+              <h5 class="text-white font-bold text-sm uppercase tracking-wider">Meeting Info</h5>
+            </div>
+            <div class="p-5 space-y-3 text-sm text-zinc-700">
+              <div class="flex gap-3"><span class="shrink-0">📅</span><div><span class="font-semibold">Day:</span> 2nd Thursday Monthly</div></div>
+              <div class="flex gap-3"><span class="shrink-0">🕐</span><div><span class="font-semibold">Time:</span> 3:30 PM – 4:30 PM</div></div>
+              <div class="flex gap-3"><span class="shrink-0">📍</span><div><span class="font-semibold">Location:</span> Library / Room 204</div></div>
+              <div class="flex gap-3"><span class="shrink-0">💰</span><div><span class="font-semibold">Dues:</span> $25 per year</div></div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+            <div class="bg-primary px-5 py-3">
+              <h5 class="text-white font-bold text-sm uppercase tracking-wider">Chapter Sponsor</h5>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center gap-4 mb-4">
+                <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-gold font-bold shrink-0">EW</div>
+                <div>
+                  <p class="font-bold text-zinc-900">Mrs. Emily Watson</p>
+                  <span class="text-xs bg-gold text-primary px-2 py-0.5 rounded font-bold uppercase tracking-wider">Beta Sponsor</span>
+                </div>
+              </div>
+              <div class="space-y-2 text-sm text-zinc-700">
+                <div class="flex items-center gap-2">
+                  <span>✉</span>
+                  <a href="mailto:ewatson@mccreary.k12.ky.us" class="text-primary hover:underline">ewatsonATmccreary.k12.ky.us</a>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span>📞</span>
+                  <span>(606) 376-2991 ext. 230</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-gold rounded-lg p-5 text-primary text-center">
+            <div class="text-3xl mb-2">★</div>
+            <p class="font-bold text-sm mb-1">Eligible for Beta?</p>
+            <p class="text-primary/80 text-xs mb-4">Apply during the fall induction window — invitations go out by GPA.</p>
+            <button onclick="showSection('signup'); setTimeout(()=>document.getElementById('signup-anchor').scrollIntoView({behavior:'smooth'}),50)"
+              class="w-full py-2 bg-primary text-gold font-bold text-xs uppercase tracking-wider rounded hover:opacity-90 transition-opacity">
+              Apply Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EVENTS ===== -->
+    <section id="panel-events" class="section-panel fade-in">
+      <div class="mb-8">
+        <h3 class="text-2xl font-bold text-zinc-900 mb-1">Events &amp; Service</h3>
+        <div class="h-1 w-16 rounded bg-gold"></div>
+        <p class="mt-3 text-zinc-600">From induction night to the National Beta Convention — here's what our chapter has been up to.</p>
+      </div>
+
+      <!-- Upcoming -->
+      <div class="rounded-lg overflow-hidden border border-zinc-200 shadow-sm mb-10">
+        <div class="bg-primary px-6 py-3 flex items-center gap-2">
+          <span class="text-gold text-sm font-bold uppercase tracking-wider">★ Upcoming Event</span>
+        </div>
+        <div class="p-6 md:p-8 flex flex-col md:flex-row gap-8 items-start">
+          <div class="w-full md:w-48 h-48 shrink-0 rounded-lg flex flex-col items-center justify-center text-gold text-center"
+               style="background: linear-gradient(135deg,#0A0A0A,#1f1a0c);">
+            <div class="text-5xl mb-2">🏆</div>
+            <p class="font-bold text-sm uppercase tracking-wide">Spring 2026</p>
+            <p class="text-gold/70 text-xs">State Convention</p>
+          </div>
+          <div class="flex-1">
+            <div class="inline-block bg-gold text-primary text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded mb-3">KY Beta Convention</div>
+            <h4 class="text-2xl font-bold text-zinc-900 mb-2">Kentucky State Beta Convention</h4>
+            <p class="text-zinc-600 text-sm leading-relaxed mb-4">
+              Our chapter will compete in academic events, performing arts, visual arts, and Quiz Bowl. Top finishers qualify for the National Beta Convention in Nashville this summer.
+            </p>
+            <div class="flex flex-wrap gap-4 text-sm text-zinc-700 mb-5">
+              <div class="flex items-center gap-2"><span>📅</span><span><strong>Date:</strong> February 26–28, 2026</span></div>
+              <div class="flex items-center gap-2"><span>📍</span><span><strong>Venue:</strong> Galt House, Louisville</span></div>
+              <div class="flex items-center gap-2"><span>🎟️</span><span><strong>Cost:</strong> $150 (fundraised)</span></div>
+            </div>
+            <button onclick="showSection('signup'); setTimeout(()=>document.getElementById('signup-anchor').scrollIntoView({behavior:'smooth'}),50)"
+              class="bg-primary text-gold px-5 py-2.5 font-bold text-xs uppercase tracking-wider rounded hover:opacity-90 transition-opacity">
+              Sign Up to Compete
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Past Events -->
+      <h4 class="text-lg font-bold text-zinc-900 mb-4">Recent Events</h4>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <div class="card bg-white border border-zinc-200 rounded-lg overflow-hidden" style="border-top:3px solid #D4A017">
+          <div class="bg-zinc-50 h-32 flex items-center justify-center text-5xl">🕯️</div>
+          <div class="p-5">
+            <span class="text-xs font-bold text-primary uppercase tracking-wider">Fall 2025 — Induction</span>
+            <h5 class="font-bold text-zinc-900 mt-1 mb-1">New Member Induction</h5>
+            <p class="text-xs text-zinc-600">28 new members inducted by candlelight ceremony with families in attendance. October 23, 2025 · MCHS Auditorium.</p>
+          </div>
+        </div>
+
+        <div class="card bg-white border border-zinc-200 rounded-lg overflow-hidden" style="border-top:3px solid #D4A017">
+          <div class="bg-zinc-50 h-32 flex items-center justify-center text-5xl">🍲</div>
+          <div class="p-5">
+            <span class="text-xs font-bold text-primary uppercase tracking-wider">Fall 2025 — Service</span>
+            <h5 class="font-bold text-zinc-900 mt-1 mb-1">Thanksgiving Meal Drive</h5>
+            <p class="text-xs text-zinc-600">Members assembled 75 holiday meal boxes for families served by the McCreary Outreach Pantry. November 22, 2025.</p>
+          </div>
+        </div>
+
+        <div class="card bg-white border border-zinc-200 rounded-lg overflow-hidden" style="border-top:3px solid #D4A017">
+          <div class="bg-zinc-50 h-32 flex items-center justify-center text-5xl">📖</div>
+          <div class="p-5">
+            <span class="text-xs font-bold text-primary uppercase tracking-wider">Fall 2025 — Service</span>
+            <h5 class="font-bold text-zinc-900 mt-1 mb-1">Elementary Tutoring</h5>
+            <p class="text-xs text-zinc-600">Weekly after-school tutoring for 3rd–5th graders in reading and math throughout the fall semester.</p>
+          </div>
+        </div>
+
+        <div class="card bg-white border border-zinc-200 rounded-lg overflow-hidden" style="border-top:3px solid #D4A017">
+          <div class="bg-zinc-50 h-32 flex items-center justify-center text-5xl">🏆</div>
+          <div class="p-5">
+            <span class="text-xs font-bold text-primary uppercase tracking-wider">Summer 2025 — National</span>
+            <h5 class="font-bold text-zinc-900 mt-1 mb-1">National Beta Convention</h5>
+            <p class="text-xs text-zinc-600">Four MCHS members competed in Nashville with top-10 finishes in Quiz Bowl and Photography. June 19–22, 2025.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FAQ -->
+      <div class="mt-12">
+        <h4 class="text-lg font-bold text-zinc-900 mb-5">Frequently Asked Questions</h4>
+        <div class="space-y-2">
+
+          <div class="border border-zinc-200 rounded-lg overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 font-semibold text-zinc-800 flex justify-between items-center hover:bg-zinc-50 transition-colors text-sm">
+              How do I become a member of Beta Club?
+              <span class="text-primary font-bold text-lg accordion-icon">+</span>
+            </button>
+            <div class="accordion-body px-5 pb-4 text-sm text-zinc-600">
+              Students with a cumulative GPA of 3.5 or higher and no major disciplinary issues are invited to apply each fall. Eligible students complete an application that includes a short essay, character references, and a service commitment.
+            </div>
+          </div>
+
+          <div class="border border-zinc-200 rounded-lg overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 font-semibold text-zinc-800 flex justify-between items-center hover:bg-zinc-50 transition-colors text-sm">
+              How many service hours are required?
+              <span class="text-primary font-bold text-lg accordion-icon">+</span>
+            </button>
+            <div class="accordion-body px-5 pb-4 text-sm text-zinc-600">
+              Members must complete a minimum of 10 verified service hours per school year. Most members exceed this through chapter projects like tutoring, food drives, and trail cleanups.
+            </div>
+          </div>
+
+          <div class="border border-zinc-200 rounded-lg overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 font-semibold text-zinc-800 flex justify-between items-center hover:bg-zinc-50 transition-colors text-sm">
+              What happens if my GPA drops below 3.5?
+              <span class="text-primary font-bold text-lg accordion-icon">+</span>
+            </button>
+            <div class="accordion-body px-5 pb-4 text-sm text-zinc-600">
+              Members are given a one-semester probationary period to bring their GPA back into good standing. Continued ineligibility results in dismissal from the chapter, though students may reapply in a later year.
+            </div>
+          </div>
+
+          <div class="border border-zinc-200 rounded-lg overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 font-semibold text-zinc-800 flex justify-between items-center hover:bg-zinc-50 transition-colors text-sm">
+              Can freshmen join Beta Club?
+              <span class="text-primary font-bold text-lg accordion-icon">+</span>
+            </button>
+            <div class="accordion-body px-5 pb-4 text-sm text-zinc-600">
+              MCHS Beta accepts new members beginning in 10th grade, once students have a high school GPA on file. Freshmen are encouraged to focus on their academics and apply during the fall of their sophomore year.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OFFICERS & SPONSORS ===== -->
+    <section id="panel-members" class="section-panel fade-in">
+      <div class="mb-8">
+        <h3 class="text-2xl font-bold text-zinc-900 mb-1">Officers &amp; Sponsors</h3>
+        <div class="h-1 w-16 rounded bg-gold"></div>
+      </div>
+
+      <h4 class="text-lg font-bold text-zinc-900 mb-4">Faculty Sponsors</h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+
+        <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+          <div class="h-2 bg-gold"></div>
+          <div class="p-6">
+            <div class="flex items-start gap-4 mb-5">
+              <div class="w-14 h-14 rounded-full bg-primary flex items-center justify-center text-gold font-bold shrink-0">EW</div>
+              <div>
+                <h5 class="font-bold text-zinc-900">Mrs. Emily Watson</h5>
+                <span class="text-xs bg-primary text-gold px-2 py-0.5 rounded font-bold uppercase tracking-wider">Lead Sponsor / English</span>
+              </div>
+            </div>
+            <p class="text-sm text-zinc-600 mb-4">Mrs. Watson has sponsored the McCreary Central Beta chapter for 7 years. She teaches AP Literature and coordinates Beta Convention preparation each year.</p>
+            <div class="space-y-2 text-sm text-zinc-700">
+              <div class="flex items-center gap-2"><span>✉</span><a href="mailto:ewatson@mccreary.k12.ky.us" class="text-primary hover:underline">ewatsonATmccreary.k12.ky.us</a></div>
+              <div class="flex items-center gap-2"><span>📞</span><span>(606) 376-2991 ext. 230</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+          <div class="h-2 bg-gold"></div>
+          <div class="p-6">
+            <div class="flex items-start gap-4 mb-5">
+              <div class="w-14 h-14 rounded-full bg-gold flex items-center justify-center text-primary font-bold shrink-0">MR</div>
+              <div>
+                <h5 class="font-bold text-zinc-900">Mr. Michael Reed</h5>
+                <span class="text-xs bg-gold text-primary px-2 py-0.5 rounded font-bold uppercase tracking-wider">Co-Sponsor / Math</span>
+              </div>
+            </div>
+            <p class="text-sm text-zinc-600 mb-4">Mr. Reed coaches the Quiz Bowl and academic competition teams and tracks chapter service hours. He also teaches Algebra II and Pre-Calculus.</p>
+            <div class="space-y-2 text-sm text-zinc-700">
+              <div class="flex items-center gap-2"><span>✉</span><a href="mailto:mreed@mccreary.k12.ky.us" class="text-primary hover:underline">mreedATmccreary.k12.ky.us</a></div>
+              <div class="flex items-center gap-2"><span>📞</span><span>(606) 376-2991 ext. 231</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <h4 class="text-lg font-bold text-zinc-900 mb-4">2025–2026 Chapter Officers</h4>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-10">
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-primary mx-auto flex items-center justify-center text-gold font-bold mb-2">P</div>
+          <p class="font-bold text-zinc-900 text-sm">President</p>
+          <p class="text-xs text-zinc-500 mt-0.5">12th Grade</p>
+        </div>
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-primary mx-auto flex items-center justify-center text-gold font-bold mb-2">VP</div>
+          <p class="font-bold text-zinc-900 text-sm">Vice President</p>
+          <p class="text-xs text-zinc-500 mt-0.5">11th Grade</p>
+        </div>
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-gold mx-auto flex items-center justify-center text-primary font-bold mb-2">S</div>
+          <p class="font-bold text-zinc-900 text-sm">Secretary</p>
+          <p class="text-xs text-zinc-500 mt-0.5">12th Grade</p>
+        </div>
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-gold mx-auto flex items-center justify-center text-primary font-bold mb-2">T</div>
+          <p class="font-bold text-zinc-900 text-sm">Treasurer</p>
+          <p class="text-xs text-zinc-500 mt-0.5">11th Grade</p>
+        </div>
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-gold mx-auto flex items-center justify-center text-primary font-bold mb-2">H</div>
+          <p class="font-bold text-zinc-900 text-sm">Historian</p>
+          <p class="text-xs text-zinc-500 mt-0.5">10th Grade</p>
+        </div>
+      </div>
+
+      <div class="bg-primary rounded-lg p-8 text-gold flex flex-col md:flex-row items-center justify-between gap-6 border border-gold/30">
+        <div>
+          <h4 class="text-xl font-bold mb-1 text-white">Let us lead by serving others.</h4>
+          <p class="text-white/70 text-sm">Join a tradition of academic excellence and service that's recognized on college and scholarship applications nationwide.</p>
+        </div>
+        <button onclick="showSection('signup'); setTimeout(()=>document.getElementById('signup-anchor').scrollIntoView({behavior:'smooth'}),50)"
+          class="shrink-0 bg-gold text-primary px-6 py-3 font-bold text-sm uppercase tracking-wider rounded hover:opacity-90 transition-opacity">
+          Apply Now
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== APPLY ===== -->
+    <section id="panel-signup" class="section-panel fade-in">
+      <div id="signup-anchor" class="mb-8">
+        <h3 class="text-2xl font-bold text-zinc-900 mb-1">Beta Club Application</h3>
+        <div class="h-1 w-16 rounded bg-gold"></div>
+        <p class="mt-3 text-zinc-600">
+          Interested in joining Beta Club? Fill out this interest form. Mrs. Watson will follow up with the full application packet during the fall induction window.
+        </p>
+      </div>
+
+      <!-- Info cards -->
+      <div class="flex flex-col sm:flex-row gap-4 mb-8">
+        <div class="flex-1 bg-zinc-50 border border-zinc-200 rounded-lg p-4 flex items-center gap-3">
+          <span class="text-2xl">📅</span>
+          <div><p class="font-bold text-zinc-900 text-sm">Application Window</p><p class="text-xs text-zinc-600">September 8 – October 3, 2026</p></div>
+        </div>
+        <div class="flex-1 bg-zinc-50 border border-zinc-200 rounded-lg p-4 flex items-center gap-3">
+          <span class="text-2xl">📍</span>
+          <div><p class="font-bold text-zinc-900 text-sm">Submit To</p><p class="text-xs text-zinc-600">Mrs. Watson, Room 204</p></div>
+        </div>
+        <div class="flex-1 bg-zinc-50 border border-zinc-200 rounded-lg p-4 flex items-center gap-3">
+          <span class="text-2xl">📋</span>
+          <div><p class="font-bold text-zinc-900 text-sm">Requirements</p><p class="text-xs text-zinc-600">3.5+ GPA · Good standing · Essay</p></div>
+        </div>
+      </div>
+
+      <!-- Success -->
+      <div id="signup-success" class="hidden text-center py-16 bg-white border border-zinc-200 rounded-lg fade-in">
+        <div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-gold text-2xl mx-auto mb-5">★</div>
+        <h4 class="text-xl font-bold text-zinc-900 mb-2">Application Received!</h4>
+        <p class="text-zinc-600 max-w-md mx-auto mb-6">Thank you! Mrs. Watson will reach out with the full application packet and next steps.</p>
+        <button onclick="resetSignupForm()" class="px-6 py-2.5 bg-primary font-bold text-sm uppercase tracking-wider text-gold rounded hover:opacity-90 transition-opacity">
+          Submit Another Entry
+        </button>
+      </div>
+
+      <!-- Form -->
+      <form id="signup-form" onsubmit="handleSignupSubmit(event)" class="bg-white border border-zinc-200 rounded-lg overflow-hidden">
+
+        <div class="px-6 py-4 border-b border-zinc-100 bg-primary/5">
+          <h5 class="font-bold text-sm uppercase tracking-wider text-primary">Student Information</h5>
+        </div>
+        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Full Name <span class="text-gold">*</span></label>
+            <input required name="name" type="text" placeholder="First and Last Name"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Grade Level <span class="text-gold">*</span></label>
+            <select required name="grade" class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm bg-white">
+              <option value="">Select Grade</option>
+              <option>10th Grade</option>
+              <option>11th Grade</option>
+              <option>12th Grade</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Current GPA <span class="text-gold">*</span></label>
+            <input required name="gpa" type="text" placeholder="e.g. 3.85"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Email Address <span class="text-gold">*</span></label>
+            <input required name="email" type="email" placeholder="student@mccreary.k12.ky.us"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm" />
+          </div>
+        </div>
+
+        <div class="px-6 py-4 border-t border-b border-zinc-100 bg-primary/5">
+          <h5 class="font-bold text-sm uppercase tracking-wider text-primary">Leadership &amp; Service</h5>
+        </div>
+        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Primary Interest <span class="text-gold">*</span></label>
+            <select required name="interest" class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm bg-white">
+              <option value="">Select an Option</option>
+              <option>Beta Convention — Academic Events</option>
+              <option>Beta Convention — Visual / Performing Arts</option>
+              <option>Quiz Bowl</option>
+              <option>Community Service Projects</option>
+              <option>Chapter Leadership / Officer</option>
+              <option>Open to Anything</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Other Clubs / Activities</label>
+            <input name="activities" type="text" placeholder="e.g. Band, FFA, Student Council"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Prior Service Experience</label>
+            <select name="experience" class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm bg-white">
+              <option value="">None / First-Timer</option>
+              <option>Less than 10 hours</option>
+              <option>10–25 hours</option>
+              <option>25+ hours</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Faculty Reference</label>
+            <input name="reference" type="text" placeholder="Name of an MCHS teacher who knows you well"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Why do you want to join Beta Club?</label>
+            <textarea name="notes" rows="4" placeholder="Tell us what academic excellence, leadership, character, and service mean to you — and how you'd contribute to our chapter."
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm resize-none"></textarea>
+          </div>
+        </div>
+
+        <div class="px-6 py-5 border-t border-zinc-100 bg-zinc-50 flex items-center justify-between gap-4">
+          <p class="text-xs text-zinc-500">Fields marked <span class="text-gold font-bold">*</span> are required.</p>
+          <button type="submit"
+            class="bg-primary text-gold px-8 py-3 font-bold text-sm uppercase tracking-wider rounded hover:opacity-90 transition-opacity">
+            Submit Application
+          </button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-zinc-900 text-white mt-16">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 bg-gold/30 rounded-full border border-gold/60 flex items-center justify-center text-gold font-bold text-xs">MC</div>
+          <div>
+            <p class="font-bold">McCreary Central High School</p>
+            <p class="text-zinc-400 text-xs">A Great Place to Learn</p>
+          </div>
+        </div>
+        <p class="text-zinc-400 text-xs leading-relaxed">McCreary County School District<br/>
+          Pine Knot, KY 42635</p>
+      </div>
+      <div>
+        <p class="font-bold text-white mb-3 uppercase tracking-wider text-xs">Beta Contact</p>
+        <p class="text-zinc-400">Mrs. Emily Watson, Sponsor</p>
+        <p class="text-zinc-400">ewatsonATmccreary.k12.ky.us</p>
+        <p class="text-zinc-400">(606) 376-2991 ext. 230</p>
+        <p class="text-zinc-400 mt-2">Meetings: 2nd Thu · 3:30–4:30 PM</p>
+      </div>
+      <div>
+        <p class="font-bold text-white mb-3 uppercase tracking-wider text-xs">Quick Links</p>
+        <ul class="space-y-1 text-zinc-400">
+          <li><a href="https://www.betaclub.org" target="_blank" class="hover:text-gold transition-colors">National Beta</a></li>
+          <li><a href="https://www.kybeta.org" target="_blank" class="hover:text-gold transition-colors">Kentucky Beta</a></li>
+          <li><a href="https://www.mccreary.k12.ky.us/" target="_blank" class="hover:text-gold transition-colors">District Website</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-zinc-800 py-4 text-center text-xs text-zinc-500">
+      &copy; 2025–2026 McCreary County School District. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('.section-panel').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.style.backgroundColor = 'rgba(255,255,255,0.15)';
+        btn.style.boxShadow = '';
+        btn.style.color = '#ffffff';
+        btn.classList.remove('bg-gold');
+      });
+      const panel = document.getElementById('panel-' + id);
+      const btn   = document.getElementById('tab-' + id);
+      if (panel) panel.classList.add('active');
+      if (btn) {
+        btn.style.backgroundColor = '#D4A017';
+        btn.style.color = '#0A0A0A';
+        btn.style.boxShadow = '0 4px 12px rgba(0,0,0,0.2)';
+      }
+    }
+
+    function toggleAccordion(btn) {
+      const body = btn.nextElementSibling;
+      const icon = btn.querySelector('.accordion-icon');
+      const isOpen = body.classList.contains('open');
+      document.querySelectorAll('.accordion-body.open').forEach(el => {
+        el.classList.remove('open');
+        el.previousElementSibling.querySelector('.accordion-icon').textContent = '+';
+      });
+      if (!isOpen) {
+        body.classList.add('open');
+        icon.textContent = '−';
+      }
+    }
+
+    function handleSignupSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('signup-form');
+      const success = document.getElementById('signup-success');
+      form.classList.add('hidden');
+      success.classList.remove('hidden');
+    }
+
+    function resetSignupForm() {
+      const form = document.getElementById('signup-form');
+      const success = document.getElementById('signup-success');
+      form.reset();
+      form.classList.remove('hidden');
+      success.classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
