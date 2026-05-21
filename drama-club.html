@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drama Club – McCreary Central High School</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#8B1A2B',
+            gold: '#C49A2A',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .section-panel { display: none; }
+    .section-panel.active { display: block; }
+    .card { transition: box-shadow 0.2s, transform 0.2s; }
+    .card:hover { box-shadow: 0 10px 25px rgba(0,0,0,0.12); transform: translateY(-2px); }
+    input:focus, select:focus, textarea:focus { outline: none; box-shadow: 0 0 0 2px #8B1A2B55; border-color: #8B1A2B; }
+    .file-drop-zone { transition: border-color 0.2s, background-color 0.2s; }
+    .file-drop-zone.drag-over { border-color: #8B1A2B; background-color: #8B1A2B0D; }
+    .accordion-body { display: none; }
+    .accordion-body.open { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 0.3s ease; }
+    .spotlight {
+      background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(196,154,42,0.18) 0%, transparent 70%),
+                  linear-gradient(160deg, #8B1A2B 0%, #5a0f1c 100%);
+    }
+    .curtain-left  { background: linear-gradient(to right, #6B1220 0%, #8B1A2B 60%, transparent 100%); }
+    .curtain-right { background: linear-gradient(to left,  #6B1220 0%, #8B1A2B 60%, transparent 100%); }
+  </style>
+</head>
+<body class="bg-white text-zinc-900 min-h-screen flex flex-col">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-primary text-white py-2 px-4 flex items-center justify-between gap-4 text-xs font-medium">
+    <p class="truncate">
+      2024-2025 KY Summative Assessment Results&nbsp;|&nbsp;Proficient Reading: 41%&nbsp;|&nbsp;Distinguished Reading: 28%&nbsp;|&nbsp;Proficient Math: 34%&nbsp;|&nbsp;Distinguished Math: 22%
+    </p>
+    <a href="https://kyschoolreportcard.com" target="_blank"
+       class="shrink-0 bg-white text-primary font-bold text-[10px] uppercase tracking-wider px-3 py-1 hover:bg-gold hover:text-white transition-colors">
+      See All Results
+    </a>
+  </div>
+
+  <!-- Header -->
+  <header class="px-4 md:px-8 py-5 flex flex-col md:flex-row justify-between items-center bg-white gap-4 border-b border-zinc-100">
+    <div class="flex items-center gap-5">
+      <div class="w-16 h-16 bg-primary/10 rounded-full border-2 border-primary flex items-center justify-center shrink-0">
+        <span class="text-primary font-bold text-lg tracking-tighter">MC</span>
+      </div>
+      <div>
+        <h1 class="text-xl md:text-2xl font-bold text-zinc-900">McCreary Central High School</h1>
+        <p class="text-primary text-sm italic font-medium">A Great Place to Learn</p>
+      </div>
+    </div>
+    <button onclick="showSection('auditions'); setTimeout(()=>document.getElementById('auditions-anchor').scrollIntoView({behavior:'smooth'}),50)"
+       class="bg-gold text-white font-bold text-xs uppercase tracking-wider px-5 py-2.5 hover:opacity-90 transition-opacity">
+      Audition Sign-Up
+    </button>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="bg-primary sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <ul class="flex items-center justify-center overflow-x-auto">
+        <li><a href="#" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">Academics</a></li>
+        <li><a href="#" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">Students</a></li>
+        <li><a href="#" class="block px-4 py-4 text-white/100 bg-white/10 font-bold text-[11px] tracking-widest uppercase whitespace-nowrap border-b-2 border-gold">Clubs &amp; Activities</a></li>
+        <li><a href="#" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">Directory</a></li>
+        <li><a href="https://www.mccreary.k12.ky.us/" target="_blank" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">District</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Breadcrumb -->
+  <div class="bg-zinc-50 border-b border-zinc-200 px-4 md:px-8 py-3">
+    <div class="max-w-7xl mx-auto">
+      <nav class="flex items-center gap-2 text-xs text-zinc-500">
+        <a href="#" class="text-primary hover:underline">Home</a>
+        <span>/</span>
+        <a href="#" class="text-primary hover:underline">Clubs &amp; Activities</a>
+        <span>/</span>
+        <span class="text-zinc-700 font-medium">Drama Club</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Hero / Stage -->
+  <div class="relative overflow-hidden spotlight py-16 px-4 md:px-8">
+    <!-- Curtain accents -->
+    <div class="absolute left-0 top-0 bottom-0 w-16 md:w-28 curtain-left opacity-60 pointer-events-none"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-16 md:w-28 curtain-right opacity-60 pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto text-white text-center">
+      <div class="inline-flex items-center gap-2 bg-gold px-3 py-1 text-xs font-bold uppercase tracking-widest mb-4 rounded">
+        <span>🎭</span> Clubs &amp; Activities
+      </div>
+      <h2 class="text-4xl md:text-6xl font-bold mb-3 tracking-tight">Drama Club</h2>
+      <p class="text-white/80 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+        Where imagination takes the stage. Join McCreary Central's Drama Club and discover your voice, build confidence, and bring stories to life.
+      </p>
+
+      <!-- Quick stats -->
+      <div class="flex flex-wrap justify-center gap-6 mt-8 mb-10">
+        <div class="text-center">
+          <div class="text-3xl font-bold text-gold">2</div>
+          <div class="text-white/70 text-xs uppercase tracking-wider mt-1">Productions / Year</div>
+        </div>
+        <div class="w-px bg-white/20 hidden sm:block"></div>
+        <div class="text-center">
+          <div class="text-3xl font-bold text-gold">Open</div>
+          <div class="text-white/70 text-xs uppercase tracking-wider mt-1">To All Grades</div>
+        </div>
+        <div class="w-px bg-white/20 hidden sm:block"></div>
+        <div class="text-center">
+          <div class="text-3xl font-bold text-gold">Free</div>
+          <div class="text-white/70 text-xs uppercase tracking-wider mt-1">To Join</div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button id="tab-about" onclick="showSection('about')"
+          class="tab-btn px-6 py-3 font-bold text-sm uppercase tracking-wider rounded bg-gold text-white">
+          About
+        </button>
+        <button id="tab-productions" onclick="showSection('productions')"
+          class="tab-btn px-6 py-3 font-bold text-sm uppercase tracking-wider rounded text-white border border-white/30"
+          style="background-color:rgba(255,255,255,0.15)">
+          Productions
+        </button>
+        <button id="tab-members" onclick="showSection('members')"
+          class="tab-btn px-6 py-3 font-bold text-sm uppercase tracking-wider rounded text-white border border-white/30"
+          style="background-color:rgba(255,255,255,0.15)">
+          Members &amp; Staff
+        </button>
+        <button id="tab-auditions" onclick="showSection('auditions'); setTimeout(()=>document.getElementById('auditions-anchor').scrollIntoView({behavior:'smooth'}),50)"
+          class="tab-btn px-6 py-3 font-bold text-sm uppercase tracking-wider rounded text-white border border-white/30"
+          style="background-color:rgba(255,255,255,0.15)">
+          Audition Sign-Up
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 md:px-8 py-12">
+
+    <!-- ===== ABOUT ===== -->
+    <section id="panel-about" class="section-panel active fade-in">
+      <div class="mb-8">
+        <h3 class="text-2xl font-bold text-zinc-900 mb-1">About Drama Club</h3>
+        <div class="h-1 w-16 rounded bg-gold"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Main text -->
+        <div class="lg:col-span-2 space-y-5 text-zinc-700 leading-relaxed">
+          <p>
+            The McCreary Central High School Drama Club is a creative community open to all students who love storytelling, performance, and the arts. Whether you want to be in the spotlight or work magic behind the scenes, there is a place for you here.
+          </p>
+          <p>
+            Each school year we produce a Fall Play and a Spring Musical, giving students the chance to audition for roles, build sets, design costumes, run lighting and sound, and much more. Membership in Drama Club is free and open to students in all grade levels — no prior experience required.
+          </p>
+          <p>
+            Beyond the stage, Drama Club helps students develop public speaking skills, teamwork, creativity, and self-confidence that carry into every area of life.
+          </p>
+
+          <!-- What we offer -->
+          <div class="mt-8">
+            <h4 class="text-lg font-bold text-zinc-900 mb-4">What We Offer</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200">
+                <span class="text-2xl shrink-0">🎤</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">On-Stage Roles</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Act, sing, and perform in front of a live audience.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200">
+                <span class="text-2xl shrink-0">🔨</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Set Construction</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Design and build the world of the show.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200">
+                <span class="text-2xl shrink-0">💡</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Lighting &amp; Sound</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Run the tech that brings every scene to life.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200">
+                <span class="text-2xl shrink-0">👗</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Costumes &amp; Props</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Create the look and feel of every character.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200">
+                <span class="text-2xl shrink-0">📣</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Promotion &amp; Marketing</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Design posters, programs, and social media posts.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200">
+                <span class="text-2xl shrink-0">🎬</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Stage Management</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Keep rehearsals and performances running smoothly.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="space-y-5">
+          <!-- Meeting Info -->
+          <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+            <div class="bg-primary px-5 py-3">
+              <h5 class="text-white font-bold text-sm uppercase tracking-wider">Meeting Info</h5>
+            </div>
+            <div class="p-5 space-y-3 text-sm text-zinc-700">
+              <div class="flex gap-3"><span class="shrink-0">📅</span><div><span class="font-semibold">Meetings:</span> Every Tuesday &amp; Thursday</div></div>
+              <div class="flex gap-3"><span class="shrink-0">🕐</span><div><span class="font-semibold">Time:</span> 3:30 PM – 5:00 PM</div></div>
+              <div class="flex gap-3"><span class="shrink-0">📍</span><div><span class="font-semibold">Location:</span> Auditorium / Room 214</div></div>
+              <div class="flex gap-3"><span class="shrink-0">💰</span><div><span class="font-semibold">Dues:</span> Free to join</div></div>
+            </div>
+          </div>
+
+          <!-- Director Contact -->
+          <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+            <div class="bg-primary px-5 py-3">
+              <h5 class="text-white font-bold text-sm uppercase tracking-wider">Club Director</h5>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center gap-4 mb-4">
+                <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white font-bold shrink-0">MS</div>
+                <div>
+                  <p class="font-bold text-zinc-900">Mrs. Mary Stevens</p>
+                  <span class="text-xs bg-gold text-white px-2 py-0.5 rounded font-bold uppercase tracking-wider">Drama Director</span>
+                </div>
+              </div>
+              <div class="space-y-2 text-sm text-zinc-700">
+                <div class="flex items-center gap-2">
+                  <span>✉</span>
+                  <a href="mailto:mstevens@mccreary.k12.ky.us" class="text-primary hover:underline">mstevens@mccreary.k12.ky.us</a>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span>📞</span>
+                  <span>(606) 376-2991 ext. 214</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Join CTA -->
+          <div class="bg-gold rounded-lg p-5 text-white text-center">
+            <div class="text-3xl mb-2">🎭</div>
+            <p class="font-bold text-sm mb-1">Ready to join the stage?</p>
+            <p class="text-white/80 text-xs mb-4">Sign up for auditions or just show up to a meeting!</p>
+            <button onclick="showSection('auditions'); setTimeout(()=>document.getElementById('auditions-anchor').scrollIntoView({behavior:'smooth'}),50)"
+              class="w-full py-2 bg-white text-gold font-bold text-xs uppercase tracking-wider rounded hover:opacity-90 transition-opacity">
+              Sign Up Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRODUCTIONS ===== -->
+    <section id="panel-productions" class="section-panel fade-in">
+      <div class="mb-8">
+        <h3 class="text-2xl font-bold text-zinc-900 mb-1">Productions</h3>
+        <div class="h-1 w-16 rounded bg-gold"></div>
+        <p class="mt-3 text-zinc-600">Each year the Drama Club stages two full productions — a Fall Play and a Spring Musical.</p>
+      </div>
+
+      <!-- Upcoming Production -->
+      <div class="rounded-lg overflow-hidden border border-zinc-200 shadow-sm mb-10">
+        <div class="bg-primary px-6 py-3 flex items-center gap-2">
+          <span class="text-gold text-sm font-bold uppercase tracking-wider">⭐ Upcoming Production</span>
+        </div>
+        <div class="p-6 md:p-8 flex flex-col md:flex-row gap-8 items-start">
+          <div class="w-full md:w-48 h-48 shrink-0 rounded-lg flex flex-col items-center justify-center text-white text-center"
+               style="background: linear-gradient(135deg,#8B1A2B,#5a0f1c);">
+            <div class="text-5xl mb-2">🎭</div>
+            <p class="font-bold text-sm uppercase tracking-wide">Spring 2026</p>
+            <p class="text-white/70 text-xs">Musical</p>
+          </div>
+          <div class="flex-1">
+            <div class="inline-block bg-gold text-white text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded mb-3">Spring Musical</div>
+            <h4 class="text-2xl font-bold text-zinc-900 mb-2">Grease</h4>
+            <p class="text-zinc-600 text-sm leading-relaxed mb-4">
+              The iconic tale of summer love and high school life comes to the McCreary Central stage! Join us for songs, dancing, leather jackets, and poodle skirts. Auditions are open to all students.
+            </p>
+            <div class="flex flex-wrap gap-4 text-sm text-zinc-700 mb-5">
+              <div class="flex items-center gap-2"><span>📅</span><span><strong>Show Dates:</strong> April 25–26, 2026</span></div>
+              <div class="flex items-center gap-2"><span>📍</span><span><strong>Venue:</strong> MCHS Auditorium</span></div>
+              <div class="flex items-center gap-2"><span>🎟️</span><span><strong>Tickets:</strong> $5 Students / $8 Adults</span></div>
+            </div>
+            <button onclick="showSection('auditions'); setTimeout(()=>document.getElementById('auditions-anchor').scrollIntoView({behavior:'smooth'}),50)"
+              class="bg-primary text-white px-5 py-2.5 font-bold text-xs uppercase tracking-wider rounded hover:opacity-90 transition-opacity">
+              Audition for This Show
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Past Productions -->
+      <h4 class="text-lg font-bold text-zinc-900 mb-4">Past Productions</h4>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <div class="card bg-white border border-zinc-200 rounded-lg overflow-hidden" style="border-top:3px solid #8B1A2B">
+          <div class="bg-zinc-50 h-32 flex items-center justify-center text-5xl">🎄</div>
+          <div class="p-5">
+            <span class="text-xs font-bold text-primary uppercase tracking-wider">Fall 2025 — Play</span>
+            <h5 class="font-bold text-zinc-900 mt-1 mb-1">A Christmas Carol</h5>
+            <p class="text-xs text-zinc-600">Directed by Mrs. Stevens. Performed November 21–22, 2025.</p>
+          </div>
+        </div>
+
+        <div class="card bg-white border border-zinc-200 rounded-lg overflow-hidden" style="border-top:3px solid #8B1A2B">
+          <div class="bg-zinc-50 h-32 flex items-center justify-center text-5xl">🦁</div>
+          <div class="p-5">
+            <span class="text-xs font-bold text-primary uppercase tracking-wider">Spring 2025 — Musical</span>
+            <h5 class="font-bold text-zinc-900 mt-1 mb-1">The Wizard of Oz</h5>
+            <p class="text-xs text-zinc-600">Directed by Mrs. Stevens. Performed April 18–19, 2025.</p>
+          </div>
+        </div>
+
+        <div class="card bg-white border border-zinc-200 rounded-lg overflow-hidden" style="border-top:3px solid #8B1A2B">
+          <div class="bg-zinc-50 h-32 flex items-center justify-center text-5xl">👻</div>
+          <div class="p-5">
+            <span class="text-xs font-bold text-primary uppercase tracking-wider">Fall 2024 — Play</span>
+            <h5 class="font-bold text-zinc-900 mt-1 mb-1">The Haunting of Hill House</h5>
+            <p class="text-xs text-zinc-600">Directed by Mrs. Stevens. Performed October 25–26, 2024.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="mt-12">
+        <h4 class="text-lg font-bold text-zinc-900 mb-5">Frequently Asked Questions</h4>
+        <div class="space-y-2">
+
+          <div class="border border-zinc-200 rounded-lg overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 font-semibold text-zinc-800 flex justify-between items-center hover:bg-zinc-50 transition-colors text-sm">
+              Do I need experience to audition?
+              <span class="text-primary font-bold text-lg accordion-icon">+</span>
+            </button>
+            <div class="accordion-body px-5 pb-4 text-sm text-zinc-600">
+              Not at all! We welcome all students regardless of experience. We cast based on enthusiasm, effort, and the needs of each production. First-timers are always encouraged to audition.
+            </div>
+          </div>
+
+          <div class="border border-zinc-200 rounded-lg overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 font-semibold text-zinc-800 flex justify-between items-center hover:bg-zinc-50 transition-colors text-sm">
+              What if I don't want to perform but still want to be involved?
+              <span class="text-primary font-bold text-lg accordion-icon">+</span>
+            </button>
+            <div class="accordion-body px-5 pb-4 text-sm text-zinc-600">
+              Absolutely — there are tons of behind-the-scenes roles! Crew members handle set construction, costumes, props, lighting, sound, makeup, and more. You don't have to be on stage to be part of the show.
+            </div>
+          </div>
+
+          <div class="border border-zinc-200 rounded-lg overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 font-semibold text-zinc-800 flex justify-between items-center hover:bg-zinc-50 transition-colors text-sm">
+              How much time does Drama Club require?
+              <span class="text-primary font-bold text-lg accordion-icon">+</span>
+            </button>
+            <div class="accordion-body px-5 pb-4 text-sm text-zinc-600">
+              Regular meetings are Tuesdays and Thursdays after school, 3:30–5:00 PM. Rehearsals may increase closer to show dates. We work with students to balance academics and extracurricular commitments.
+            </div>
+          </div>
+
+          <div class="border border-zinc-200 rounded-lg overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 font-semibold text-zinc-800 flex justify-between items-center hover:bg-zinc-50 transition-colors text-sm">
+              Is there a cost to join or audition?
+              <span class="text-primary font-bold text-lg accordion-icon">+</span>
+            </button>
+            <div class="accordion-body px-5 pb-4 text-sm text-zinc-600">
+              Membership and auditions are completely free. Some productions may require a small costume contribution, but we work with families to ensure all students can participate regardless of financial situation.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MEMBERS & STAFF ===== -->
+    <section id="panel-members" class="section-panel fade-in">
+      <div class="mb-8">
+        <h3 class="text-2xl font-bold text-zinc-900 mb-1">Members &amp; Staff</h3>
+        <div class="h-1 w-16 rounded bg-gold"></div>
+      </div>
+
+      <!-- Staff -->
+      <h4 class="text-lg font-bold text-zinc-900 mb-4">Faculty &amp; Staff</h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+
+        <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+          <div class="h-2 bg-primary"></div>
+          <div class="p-6">
+            <div class="flex items-start gap-4 mb-5">
+              <div class="w-14 h-14 rounded-full bg-primary flex items-center justify-center text-white font-bold shrink-0">MS</div>
+              <div>
+                <h5 class="font-bold text-zinc-900">Mrs. Mary Stevens</h5>
+                <span class="text-xs bg-primary text-white px-2 py-0.5 rounded font-bold uppercase tracking-wider">Drama Director</span>
+              </div>
+            </div>
+            <p class="text-sm text-zinc-600 mb-4">Mrs. Stevens has directed drama productions at MCHS for over 10 years, bringing creativity, energy, and a passion for the performing arts to every show.</p>
+            <div class="space-y-2 text-sm text-zinc-700">
+              <div class="flex items-center gap-2"><span>✉</span><a href="mailto:mstevens@mccreary.k12.ky.us" class="text-primary hover:underline">mstevens@mccreary.k12.ky.us</a></div>
+              <div class="flex items-center gap-2"><span>📞</span><span>(606) 376-2991 ext. 214</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+          <div class="h-2 bg-primary"></div>
+          <div class="p-6">
+            <div class="flex items-start gap-4 mb-5">
+              <div class="w-14 h-14 rounded-full bg-primary flex items-center justify-center text-white font-bold shrink-0">TR</div>
+              <div>
+                <h5 class="font-bold text-zinc-900">Mr. Tom Richards</h5>
+                <span class="text-xs bg-gold text-white px-2 py-0.5 rounded font-bold uppercase tracking-wider">Technical Director</span>
+              </div>
+            </div>
+            <p class="text-sm text-zinc-600 mb-4">Mr. Richards oversees all technical aspects of productions including lighting design, sound engineering, and set construction.</p>
+            <div class="space-y-2 text-sm text-zinc-700">
+              <div class="flex items-center gap-2"><span>✉</span><a href="mailto:trichards@mccreary.k12.ky.us" class="text-primary hover:underline">trichards@mccreary.k12.ky.us</a></div>
+              <div class="flex items-center gap-2"><span>📞</span><span>(606) 376-2991 ext. 215</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Student Officers -->
+      <h4 class="text-lg font-bold text-zinc-900 mb-4">2025–2026 Student Officers</h4>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-10">
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-primary mx-auto flex items-center justify-center text-white font-bold mb-2">P</div>
+          <p class="font-bold text-zinc-900 text-sm">President</p>
+          <p class="text-xs text-zinc-500 mt-0.5">12th Grade</p>
+        </div>
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-primary mx-auto flex items-center justify-center text-white font-bold mb-2">VP</div>
+          <p class="font-bold text-zinc-900 text-sm">Vice President</p>
+          <p class="text-xs text-zinc-500 mt-0.5">11th Grade</p>
+        </div>
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-gold mx-auto flex items-center justify-center text-white font-bold mb-2">S</div>
+          <p class="font-bold text-zinc-900 text-sm">Secretary</p>
+          <p class="text-xs text-zinc-500 mt-0.5">10th Grade</p>
+        </div>
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-gold mx-auto flex items-center justify-center text-white font-bold mb-2">T</div>
+          <p class="font-bold text-zinc-900 text-sm">Treasurer</p>
+          <p class="text-xs text-zinc-500 mt-0.5">10th Grade</p>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="bg-primary rounded-lg p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <h4 class="text-xl font-bold mb-1">Want to join our cast or crew?</h4>
+          <p class="text-white/80 text-sm">Sign up for auditions or come to any Tuesday/Thursday meeting at 3:30 PM in the auditorium.</p>
+        </div>
+        <button onclick="showSection('auditions'); setTimeout(()=>document.getElementById('auditions-anchor').scrollIntoView({behavior:'smooth'}),50)"
+          class="shrink-0 bg-gold text-white px-6 py-3 font-bold text-sm uppercase tracking-wider rounded hover:opacity-90 transition-opacity">
+          Audition Sign-Up
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== AUDITIONS / SIGN-UP FORM ===== -->
+    <section id="panel-auditions" class="section-panel fade-in">
+      <div id="auditions-anchor" class="mb-8">
+        <h3 class="text-2xl font-bold text-zinc-900 mb-1">Audition Sign-Up</h3>
+        <div class="h-1 w-16 rounded bg-gold"></div>
+        <p class="mt-3 text-zinc-600">
+          Interested in auditioning for <strong>Grease (Spring 2026)</strong> or joining as crew? Fill out the form below and our director will follow up with details.
+          You may also attach headshots, résumés, or any other relevant files.
+        </p>
+      </div>
+
+      <!-- Audition details banner -->
+      <div class="flex flex-col sm:flex-row gap-4 mb-8">
+        <div class="flex-1 bg-zinc-50 border border-zinc-200 rounded-lg p-4 flex items-center gap-3">
+          <span class="text-2xl">📅</span>
+          <div><p class="font-bold text-zinc-900 text-sm">Audition Dates</p><p class="text-xs text-zinc-600">March 3–4, 2026 · 3:30 PM</p></div>
+        </div>
+        <div class="flex-1 bg-zinc-50 border border-zinc-200 rounded-lg p-4 flex items-center gap-3">
+          <span class="text-2xl">📍</span>
+          <div><p class="font-bold text-zinc-900 text-sm">Location</p><p class="text-xs text-zinc-600">MCHS Auditorium</p></div>
+        </div>
+        <div class="flex-1 bg-zinc-50 border border-zinc-200 rounded-lg p-4 flex items-center gap-3">
+          <span class="text-2xl">📝</span>
+          <div><p class="font-bold text-zinc-900 text-sm">What to Prepare</p><p class="text-xs text-zinc-600">A 16-bar song &amp; a short monologue</p></div>
+        </div>
+      </div>
+
+      <!-- Success message -->
+      <div id="audition-success" class="hidden text-center py-16 bg-white border border-zinc-200 rounded-lg fade-in">
+        <div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-white text-2xl mx-auto mb-5">✓</div>
+        <h4 class="text-xl font-bold text-zinc-900 mb-2">Sign-Up Received!</h4>
+        <p class="text-zinc-600 max-w-md mx-auto mb-2">Thank you! Mrs. Stevens will reach out with audition details and confirmation.</p>
+        <p id="audition-confirm-files" class="text-sm text-zinc-500 mb-6 hidden"></p>
+        <button onclick="resetAuditionForm()" class="px-6 py-2.5 bg-primary font-bold text-sm uppercase tracking-wider text-white rounded hover:opacity-90 transition-opacity">
+          Submit Another Entry
+        </button>
+      </div>
+
+      <!-- Form -->
+      <form id="audition-form" onsubmit="handleAuditionSubmit(event)" class="bg-white border border-zinc-200 rounded-lg overflow-hidden">
+
+        <!-- Student Info -->
+        <div class="px-6 py-4 border-b border-zinc-100 bg-primary/5">
+          <h5 class="font-bold text-sm uppercase tracking-wider text-primary">Student Information</h5>
+        </div>
+        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Full Name <span class="text-primary">*</span></label>
+            <input required name="name" type="text" placeholder="First and Last Name"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Grade Level <span class="text-primary">*</span></label>
+            <select required name="grade" class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm bg-white">
+              <option value="">Select Grade</option>
+              <option>9th Grade</option>
+              <option>10th Grade</option>
+              <option>11th Grade</option>
+              <option>12th Grade</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Phone Number <span class="text-primary">*</span></label>
+            <input required name="phone" type="tel" placeholder="(606) 555-0000"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Email Address <span class="text-primary">*</span></label>
+            <input required name="email" type="email" placeholder="student@mccreary.k12.ky.us"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm" />
+          </div>
+        </div>
+
+        <!-- Audition Preferences -->
+        <div class="px-6 py-4 border-t border-b border-zinc-100 bg-primary/5">
+          <h5 class="font-bold text-sm uppercase tracking-wider text-primary">Audition Preferences</h5>
+        </div>
+        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Interest <span class="text-primary">*</span></label>
+            <select required name="interest" class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm bg-white">
+              <option value="">Select an Option</option>
+              <option>On-Stage Role (Acting)</option>
+              <option>On-Stage Role (Singing &amp; Acting)</option>
+              <option>Crew — Set Construction</option>
+              <option>Crew — Lighting &amp; Sound</option>
+              <option>Crew — Costumes &amp; Props</option>
+              <option>Crew — Stage Management</option>
+              <option>Crew — Promotion &amp; Marketing</option>
+              <option>Open to Any Role</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Preferred Audition Date</label>
+            <select name="auditionDate" class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm bg-white">
+              <option value="">No Preference</option>
+              <option>March 3, 2026</option>
+              <option>March 4, 2026</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Vocal Range (if applicable)</label>
+            <select name="vocalRange" class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm bg-white">
+              <option value="">N/A or Unsure</option>
+              <option>Soprano</option>
+              <option>Mezzo-Soprano</option>
+              <option>Alto</option>
+              <option>Tenor</option>
+              <option>Baritone</option>
+              <option>Bass</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Prior Drama Experience</label>
+            <select name="experience" class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm bg-white">
+              <option value="">None / First-Timer</option>
+              <option>1 Production</option>
+              <option>2–3 Productions</option>
+              <option>4+ Productions</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Additional Notes</label>
+            <textarea name="notes" rows="4" placeholder="Tell us anything else — roles you're interested in, scheduling conflicts, special talents, etc."
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm resize-none"></textarea>
+          </div>
+        </div>
+
+        <!-- Attachments -->
+        <div class="px-6 py-4 border-t border-b border-zinc-100 bg-primary/5">
+          <h5 class="font-bold text-sm uppercase tracking-wider text-primary">
+            Attach Files
+            <span class="font-normal text-zinc-500 normal-case tracking-normal">(optional)</span>
+          </h5>
+        </div>
+        <div class="p-6">
+          <p class="text-sm text-zinc-600 mb-4">You may attach a headshot, acting résumé, or any other relevant files.</p>
+          <div id="audition-drop-zone"
+            class="file-drop-zone border-2 border-dashed rounded-lg p-6 text-center cursor-pointer"
+            style="border-color:#8B1A2B66"
+            onclick="document.getElementById('audition-file-input').click()"
+            ondragover="handleDragOverA(event)" ondragleave="handleDragLeaveA(event)" ondrop="handleDropA(event)">
+            <div class="text-3xl mb-2">📎</div>
+            <p class="text-sm font-medium text-zinc-700">Click to browse or drag files here</p>
+            <p class="text-xs text-zinc-500 mt-1">PDF, DOC, JPG, PNG — Max 10MB each</p>
+            <input id="audition-file-input" type="file" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="hidden" onchange="handleFileSelectA(event)" />
+          </div>
+          <div id="audition-file-list" class="mt-4 space-y-2"></div>
+        </div>
+
+        <!-- Submit -->
+        <div class="px-6 py-5 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-4 bg-zinc-50">
+          <p class="text-xs text-zinc-500">
+            Fields marked <span class="text-primary font-bold">*</span> are required. Mrs. Stevens will contact you to confirm your audition slot.
+          </p>
+          <button type="submit"
+            class="w-full sm:w-auto px-8 py-3 bg-primary font-bold text-sm uppercase tracking-wider text-white rounded hover:opacity-90 transition-opacity">
+            Submit Sign-Up
+          </button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary text-white mt-auto">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center font-bold text-sm">MC</div>
+          <div>
+            <p class="font-bold text-sm">McCreary Central High School</p>
+            <p class="text-white/60 text-xs italic">A Great Place to Learn</p>
+          </div>
+        </div>
+        <p class="text-white/70 text-sm leading-relaxed">Serving the students of McCreary County, Kentucky with excellence in education and student support.</p>
+      </div>
+      <div>
+        <h6 class="font-bold text-sm uppercase tracking-wider mb-4 text-gold">Drama Club</h6>
+        <div class="space-y-2 text-sm text-white/70">
+          <p>Room 214 / MCHS Auditorium</p>
+          <p>(606) 376-2991 ext. 214</p>
+          <p>Tuesdays &amp; Thursdays · 3:30–5:00 PM</p>
+          <p>Director: Mrs. Mary Stevens</p>
+        </div>
+      </div>
+      <div>
+        <h6 class="font-bold text-sm uppercase tracking-wider mb-4 text-gold">Quick Links</h6>
+        <ul class="space-y-2 text-sm text-white/70">
+          <li><a href="https://kyca.infinitecampus.org" target="_blank" class="hover:text-white transition-colors">Infinite Campus</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Clubs &amp; Activities</a></li>
+          <li><a href="https://www.mccreary.k12.ky.us/" target="_blank" class="hover:text-white transition-colors">District Homepage</a></li>
+          <li><a href="https://kyschoolreportcard.com" target="_blank" class="hover:text-white transition-colors">KY School Report Card</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 px-4 md:px-8 py-4 text-center text-white/50 text-xs">
+      © 2025 McCreary Central High School — McCreary County Schools, Kentucky
+    </div>
+  </footer>
+
+  <script>
+    // ── Tab switching ────────────────────────────────────────────────────
+    var tabs = ['about','productions','members','auditions'];
+
+    function showSection(name) {
+      tabs.forEach(function(s) {
+        var panel = document.getElementById('panel-' + s);
+        var tab   = document.getElementById('tab-' + s);
+        if (!panel || !tab) return;
+        if (s === name) {
+          panel.classList.add('active');
+          tab.style.backgroundColor = '#C49A2A';
+          tab.style.border = 'none';
+        } else {
+          panel.classList.remove('active');
+          tab.style.backgroundColor = 'rgba(255,255,255,0.15)';
+          tab.style.border = '1px solid rgba(255,255,255,0.3)';
+        }
+      });
+    }
+
+    // ── Accordion ────────────────────────────────────────────────────────
+    function toggleAccordion(btn) {
+      var body = btn.nextElementSibling;
+      var icon = btn.querySelector('.accordion-icon');
+      var isOpen = body.classList.contains('open');
+      body.classList.toggle('open', !isOpen);
+      icon.textContent = isOpen ? '+' : '−';
+    }
+
+    // ── Shared file utilities ─────────────────────────────────────────────
+    function escHtml(str) {
+      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function fileIcon(name) {
+      if (/\.pdf$/i.test(name))            return '📄';
+      if (/\.(jpg|jpeg|png)$/i.test(name)) return '🖼️';
+      return '📝';
+    }
+
+    // ── Appointment form files ────────────────────────────────────────────
+    var attachedFiles = [];
+    function renderFiles() {
+      var list = document.getElementById('audition-file-list');
+      list.innerHTML = '';
+      attachedFiles.forEach(function(file, i) {
+        var row = document.createElement('div');
+        row.className = 'flex items-center justify-between bg-zinc-50 border border-zinc-200 rounded px-4 py-2.5';
+        row.innerHTML =
+          '<div class="flex items-center gap-3 min-w-0">' +
+            '<span class="text-lg shrink-0">' + fileIcon(file.name) + '</span>' +
+            '<div class="min-w-0"><p class="text-sm font-medium text-zinc-800 truncate">' + escHtml(file.name) + '</p>' +
+            '<p class="text-xs text-zinc-500">' + (file.size/1024).toFixed(1) + ' KB</p></div></div>' +
+          '<button type="button" onclick="removeFileA(' + i + ')" class="text-zinc-400 hover:text-red-500 transition-colors ml-4 text-xl leading-none">×</button>';
+        list.appendChild(row);
+      });
+    }
+    function removeFileA(i) { attachedFiles.splice(i,1); renderFiles(); }
+    function handleFileSelectA(e) { Array.from(e.target.files).forEach(function(f){attachedFiles.push(f);}); e.target.value=''; renderFiles(); }
+    function handleDragOverA(e) { e.preventDefault(); document.getElementById('audition-drop-zone').classList.add('drag-over'); }
+    function handleDragLeaveA() { document.getElementById('audition-drop-zone').classList.remove('drag-over'); }
+    function handleDropA(e) {
+      e.preventDefault();
+      document.getElementById('audition-drop-zone').classList.remove('drag-over');
+      Array.from(e.dataTransfer.files).forEach(function(f){attachedFiles.push(f);});
+      renderFiles();
+    }
+
+    // ── Audition form submit ──────────────────────────────────────────────
+    function handleAuditionSubmit(e) {
+      e.preventDefault();
+      document.getElementById('audition-form').classList.add('hidden');
+      var msg = document.getElementById('audition-success');
+      msg.classList.remove('hidden');
+      if (attachedFiles.length > 0) {
+        var p = document.getElementById('audition-confirm-files');
+        p.textContent = attachedFiles.length + ' file' + (attachedFiles.length > 1 ? 's' : '') + ' attached successfully.';
+        p.classList.remove('hidden');
+      }
+      msg.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    function resetAuditionForm() {
+      attachedFiles = [];
+      renderFiles();
+      document.getElementById('audition-form').reset();
+      document.getElementById('audition-form').classList.remove('hidden');
+      document.getElementById('audition-success').classList.add('hidden');
+      document.getElementById('audition-confirm-files').classList.add('hidden');
+    }
+  </script>
+
+</body>
+</html>
