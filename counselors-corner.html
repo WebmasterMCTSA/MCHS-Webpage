@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Counselor's Corner – McCreary Central High School</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#8B1A2B',
+            gold: '#C49A2A',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .section-panel { display: none; }
+    .section-panel.active { display: block; }
+    .tab-btn { transition: background-color 0.2s, opacity 0.2s; }
+    .file-drop-zone { transition: border-color 0.2s, background-color 0.2s; }
+    .file-drop-zone.drag-over { border-color: #8B1A2B; background-color: #8B1A2B0D; }
+    .resource-card { transition: box-shadow 0.2s, transform 0.2s; }
+    .resource-card:hover { box-shadow: 0 10px 25px rgba(0,0,0,0.12); transform: translateY(-2px); }
+    input:focus, select:focus, textarea:focus { outline: none; box-shadow: 0 0 0 2px #8B1A2B55; border-color: #8B1A2B; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 0.3s ease; }
+  </style>
+</head>
+<body class="bg-white text-zinc-900 min-h-screen flex flex-col">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-primary text-white py-2 px-4 flex items-center justify-between gap-4 text-xs font-medium">
+    <p class="truncate">
+      2024-2025 KY Summative Assessment Results&nbsp;|&nbsp;Proficient Reading: 41%&nbsp;|&nbsp;Distinguished Reading: 28%&nbsp;|&nbsp;Proficient Math: 34%&nbsp;|&nbsp;Distinguished Math: 22%
+    </p>
+    <a href="https://kyschoolreportcard.com" target="_blank"
+       class="shrink-0 bg-white text-primary font-bold text-[10px] uppercase tracking-wider px-3 py-1 hover:bg-gold hover:text-white transition-colors">
+      See All Results
+    </a>
+  </div>
+
+  <!-- Header -->
+  <header class="px-4 md:px-8 py-5 flex flex-col md:flex-row justify-between items-center bg-white gap-4 border-b border-zinc-100">
+    <div class="flex items-center gap-5">
+      <div class="w-16 h-16 bg-primary/10 rounded-full border-2 border-primary flex items-center justify-center shrink-0">
+        <span class="text-primary font-bold text-lg tracking-tighter">MC</span>
+      </div>
+      <div>
+        <h1 class="text-xl md:text-2xl font-bold text-zinc-900">McCreary Central High School</h1>
+        <p class="text-primary text-sm italic font-medium">A Great Place to Learn</p>
+      </div>
+    </div>
+    <button onclick="showSection('appointment'); document.getElementById('appt-section').scrollIntoView({behavior:'smooth'})"
+       class="bg-gold text-white font-bold text-xs uppercase tracking-wider px-5 py-2.5 hover:opacity-90 transition-opacity">
+      Schedule an Appointment
+    </button>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="bg-primary sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <ul class="flex items-center justify-center overflow-x-auto">
+        <li><a href="https://www.mccreary.k12.ky.us/" target="_blank" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">Academics</a></li>
+        <li><a href="https://kyca.infinitecampus.org/campus/portal/mccreary.jsp" target="_blank" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">Students</a></li>
+        <li><a href="#" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">Clubs &amp; Activities</a></li>
+        <li><a href="#" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">Directory</a></li>
+        <li><a href="https://www.mccreary.k12.ky.us/" target="_blank" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">District</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Breadcrumb -->
+  <div class="bg-zinc-50 border-b border-zinc-200 px-4 md:px-8 py-3">
+    <div class="max-w-7xl mx-auto">
+      <nav class="flex items-center gap-2 text-xs text-zinc-500">
+        <a href="https://www.mccreary.k12.ky.us/" target="_blank" class="text-primary hover:underline">Home</a>
+        <span>/</span>
+        <a href="#" class="text-primary hover:underline">Academics</a>
+        <span>/</span>
+        <span class="text-zinc-700 font-medium">Counselor's Corner</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="relative py-14 px-4 md:px-8 overflow-hidden" style="background: linear-gradient(135deg, #8B1A2B 0%, #6B1220 100%);">
+    <div class="absolute inset-0 opacity-5" style="background-image: repeating-linear-gradient(45deg, white 0, white 1px, transparent 0, transparent 50%); background-size: 20px 20px;"></div>
+    <div class="relative max-w-7xl mx-auto text-white text-center">
+      <div class="inline-block bg-gold px-3 py-1 text-xs font-bold uppercase tracking-widest mb-4 rounded">Academics</div>
+      <h2 class="text-3xl md:text-5xl font-bold mb-4">Counselor's Corner</h2>
+      <p class="text-white/80 text-lg max-w-2xl mx-auto leading-relaxed">
+        Your counselors are here to help you succeed — academically, personally, and beyond graduation. Reach out anytime.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center mt-8">
+        <button id="tab-resources" onclick="showSection('resources')"
+          class="tab-btn px-6 py-3 font-bold text-sm uppercase tracking-wider rounded bg-gold text-white">
+          Resources
+        </button>
+        <button id="tab-counselors" onclick="showSection('counselors')"
+          class="tab-btn px-6 py-3 font-bold text-sm uppercase tracking-wider rounded text-white border border-white/30"
+          style="background-color: rgba(255,255,255,0.15)">
+          Meet Your Counselors
+        </button>
+        <button id="tab-appointment" onclick="showSection('appointment'); setTimeout(()=>document.getElementById('appt-section').scrollIntoView({behavior:'smooth'}),50)"
+          class="tab-btn px-6 py-3 font-bold text-sm uppercase tracking-wider rounded text-white border border-white/30"
+          style="background-color: rgba(255,255,255,0.15)">
+          Schedule Appointment
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 md:px-8 py-12">
+
+    <!-- ===== RESOURCES SECTION ===== -->
+    <section id="panel-resources" class="section-panel active fade-in">
+      <div class="mb-8">
+        <h3 class="text-2xl font-bold text-zinc-900 mb-1">Student Resources</h3>
+        <div class="h-1 w-16 rounded bg-gold"></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <a href="#" class="resource-card block bg-white border border-zinc-200 rounded-lg p-6 group" style="border-top: 3px solid #8B1A2B;">
+          <div class="text-3xl mb-3">📋</div>
+          <h4 class="font-bold text-zinc-900 mb-2 group-hover:text-primary transition-colors">Class Registration Guide</h4>
+          <p class="text-sm text-zinc-600 leading-relaxed">Learn how to select and register for your upcoming semester courses.</p>
+          <div class="mt-4 text-xs font-bold uppercase tracking-wider text-primary">Learn More →</div>
+        </a>
+
+        <a href="#" class="resource-card block bg-white border border-zinc-200 rounded-lg p-6 group" style="border-top: 3px solid #8B1A2B;">
+          <div class="text-3xl mb-3">🎓</div>
+          <h4 class="font-bold text-zinc-900 mb-2 group-hover:text-primary transition-colors">College &amp; Career Planning</h4>
+          <p class="text-sm text-zinc-600 leading-relaxed">Explore colleges, scholarships, and career pathways tailored to your goals.</p>
+          <div class="mt-4 text-xs font-bold uppercase tracking-wider text-primary">Learn More →</div>
+        </a>
+
+        <a href="https://www.parchment.com/" target="_blank" class="resource-card block bg-white border border-zinc-200 rounded-lg p-6 group" style="border-top: 3px solid #8B1A2B;">
+          <div class="text-3xl mb-3">📄</div>
+          <h4 class="font-bold text-zinc-900 mb-2 group-hover:text-primary transition-colors">Request a Transcript</h4>
+          <p class="text-sm text-zinc-600 leading-relaxed">Submit official transcript requests through Parchment for college applications.</p>
+          <div class="mt-4 text-xs font-bold uppercase tracking-wider text-primary">Learn More →</div>
+        </a>
+
+        <a href="#" class="resource-card block bg-white border border-zinc-200 rounded-lg p-6 group" style="border-top: 3px solid #8B1A2B;">
+          <div class="text-3xl mb-3">💚</div>
+          <h4 class="font-bold text-zinc-900 mb-2 group-hover:text-primary transition-colors">Mental Health Resources</h4>
+          <p class="text-sm text-zinc-600 leading-relaxed">Access counseling support, crisis lines, and wellness tools available to students.</p>
+          <div class="mt-4 text-xs font-bold uppercase tracking-wider text-primary">Learn More →</div>
+        </a>
+
+        <a href="#" class="resource-card block bg-white border border-zinc-200 rounded-lg p-6 group" style="border-top: 3px solid #8B1A2B;">
+          <div class="text-3xl mb-3">🏆</div>
+          <h4 class="font-bold text-zinc-900 mb-2 group-hover:text-primary transition-colors">Scholarship Opportunities</h4>
+          <p class="text-sm text-zinc-600 leading-relaxed">Browse local and national scholarships available to McCreary Central students.</p>
+          <div class="mt-4 text-xs font-bold uppercase tracking-wider text-primary">Learn More →</div>
+        </a>
+
+        <a href="#" class="resource-card block bg-white border border-zinc-200 rounded-lg p-6 group" style="border-top: 3px solid #8B1A2B;">
+          <div class="text-3xl mb-3">🤝</div>
+          <h4 class="font-bold text-zinc-900 mb-2 group-hover:text-primary transition-colors">Raider Nation Immigration Guide</h4>
+          <p class="text-sm text-zinc-600 leading-relaxed">Resources and support for students new to the McCreary community.</p>
+          <div class="mt-4 text-xs font-bold uppercase tracking-wider text-primary">Learn More →</div>
+        </a>
+
+      </div>
+
+      <!-- CTA Banner -->
+      <div class="mt-12 rounded-lg p-8 bg-primary text-white">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <h4 class="text-xl font-bold mb-2">Need to talk to your counselor?</h4>
+            <p class="text-white/80">Schedule a one-on-one appointment today. We're here for academic planning, personal support, college prep, and more.</p>
+          </div>
+          <button onclick="showSection('appointment'); setTimeout(()=>document.getElementById('appt-section').scrollIntoView({behavior:'smooth'}),50)"
+            class="shrink-0 bg-gold text-white px-6 py-3 font-bold text-sm uppercase tracking-wider rounded hover:opacity-90 transition-opacity whitespace-nowrap">
+            Book Appointment
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COUNSELORS SECTION ===== -->
+    <section id="panel-counselors" class="section-panel fade-in">
+      <div class="mb-8">
+        <h3 class="text-2xl font-bold text-zinc-900 mb-1">Meet Your Counselors</h3>
+        <div class="h-1 w-16 rounded bg-gold"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- Counselor 1 -->
+        <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+          <div class="h-2 bg-primary"></div>
+          <div class="p-8">
+            <div class="flex items-start gap-5 mb-6">
+              <div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-white text-xl font-bold shrink-0">JS</div>
+              <div>
+                <h4 class="text-xl font-bold text-zinc-900">Mrs. Jane Smith</h4>
+                <span class="inline-block mt-1 text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-gold text-white">9th &amp; 10th Grade</span>
+              </div>
+            </div>
+            <div class="space-y-3 text-sm text-zinc-700">
+              <div class="flex items-center gap-3">
+                <span class="w-5 text-center">✉</span>
+                <a href="mailto:jsmith@mccreary.k12.ky.us" class="text-primary hover:underline">jsmith@mccreary.k12.ky.us</a>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-5 text-center">📞</span>
+                <span>(606) 376-2991 ext. 201</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-5 text-center">🕐</span>
+                <span>Mon–Fri, 7:30 AM – 3:30 PM</span>
+              </div>
+            </div>
+            <button onclick="showSection('appointment'); setTimeout(()=>document.getElementById('appt-section').scrollIntoView({behavior:'smooth'}),50)"
+              class="mt-6 w-full py-2.5 bg-primary font-bold text-sm uppercase tracking-wider text-white rounded hover:opacity-90 transition-opacity">
+              Schedule with Smith
+            </button>
+          </div>
+        </div>
+
+        <!-- Counselor 2 -->
+        <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+          <div class="h-2 bg-primary"></div>
+          <div class="p-8">
+            <div class="flex items-start gap-5 mb-6">
+              <div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-white text-xl font-bold shrink-0">DJ</div>
+              <div>
+                <h4 class="text-xl font-bold text-zinc-900">Mr. David Johnson</h4>
+                <span class="inline-block mt-1 text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-gold text-white">11th &amp; 12th Grade</span>
+              </div>
+            </div>
+            <div class="space-y-3 text-sm text-zinc-700">
+              <div class="flex items-center gap-3">
+                <span class="w-5 text-center">✉</span>
+                <a href="mailto:djohnson@mccreary.k12.ky.us" class="text-primary hover:underline">djohnson@mccreary.k12.ky.us</a>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-5 text-center">📞</span>
+                <span>(606) 376-2991 ext. 202</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-5 text-center">🕐</span>
+                <span>Mon–Fri, 7:30 AM – 3:30 PM</span>
+              </div>
+            </div>
+            <button onclick="showSection('appointment'); setTimeout(()=>document.getElementById('appt-section').scrollIntoView({behavior:'smooth'}),50)"
+              class="mt-6 w-full py-2.5 bg-primary font-bold text-sm uppercase tracking-wider text-white rounded hover:opacity-90 transition-opacity">
+              Schedule with Johnson
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-10 bg-zinc-50 border border-zinc-200 rounded-lg p-6">
+        <h4 class="font-bold text-zinc-900 mb-2">Office Location</h4>
+        <p class="text-sm text-zinc-600">The Counseling Office is located in the main building, Room 105, near the front office.</p>
+        <p class="text-sm text-zinc-600 mt-1">Walk-ins welcome during office hours. Appointments are recommended for extended visits.</p>
+      </div>
+    </section>
+
+    <!-- ===== APPOINTMENT SECTION ===== -->
+    <section id="panel-appointment" class="section-panel fade-in">
+      <div id="appt-section" class="mb-8">
+        <h3 class="text-2xl font-bold text-zinc-900 mb-1">Schedule an Appointment</h3>
+        <div class="h-1 w-16 rounded bg-gold"></div>
+        <p class="mt-3 text-zinc-600">Fill out the form below to request a counseling appointment. You may also attach any relevant documents, forms, or files.</p>
+      </div>
+
+      <!-- Success State (hidden initially) -->
+      <div id="success-msg" class="hidden text-center py-16 bg-white border border-zinc-200 rounded-lg fade-in">
+        <div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-white text-2xl mx-auto mb-5">✓</div>
+        <h4 class="text-xl font-bold text-zinc-900 mb-2">Appointment Request Submitted!</h4>
+        <p class="text-zinc-600 max-w-md mx-auto mb-2">Thank you! Your counselor will contact you to confirm your appointment time.</p>
+        <p id="confirm-files" class="text-sm text-zinc-500 mb-6 hidden"></p>
+        <button onclick="resetForm()" class="px-6 py-2.5 bg-primary font-bold text-sm uppercase tracking-wider text-white rounded hover:opacity-90 transition-opacity">
+          Submit Another Request
+        </button>
+      </div>
+
+      <!-- Appointment Form -->
+      <form id="appt-form" onsubmit="handleSubmit(event)" class="bg-white border border-zinc-200 rounded-lg overflow-hidden">
+
+        <!-- Student Info -->
+        <div class="px-6 py-4 border-b border-zinc-100 bg-primary/5">
+          <h5 class="font-bold text-sm uppercase tracking-wider text-primary">Student Information</h5>
+        </div>
+        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Student Full Name <span class="text-primary">*</span></label>
+            <input required name="studentName" type="text" placeholder="First and Last Name"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm transition-all" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Grade Level <span class="text-primary">*</span></label>
+            <select required name="grade" class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm transition-all bg-white">
+              <option value="">Select Grade</option>
+              <option>9th Grade</option>
+              <option>10th Grade</option>
+              <option>11th Grade</option>
+              <option>12th Grade</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="px-6 py-4 border-t border-b border-zinc-100 bg-primary/5">
+          <h5 class="font-bold text-sm uppercase tracking-wider text-primary">Contact Information</h5>
+        </div>
+        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Parent / Guardian Name</label>
+            <input name="parentName" type="text" placeholder="Optional"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm transition-all" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Phone Number <span class="text-primary">*</span></label>
+            <input required name="phone" type="tel" placeholder="(606) 555-0000"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm transition-all" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Email Address <span class="text-primary">*</span></label>
+            <input required name="email" type="email" placeholder="student@mccreary.k12.ky.us"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm transition-all" />
+          </div>
+        </div>
+
+        <!-- Appointment Details -->
+        <div class="px-6 py-4 border-t border-b border-zinc-100 bg-primary/5">
+          <h5 class="font-bold text-sm uppercase tracking-wider text-primary">Appointment Details</h5>
+        </div>
+        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Preferred Date <span class="text-primary">*</span></label>
+            <input required name="preferredDate" type="date"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm transition-all" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Preferred Time <span class="text-primary">*</span></label>
+            <select required name="preferredTime" class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm transition-all bg-white">
+              <option value="">Select a Time</option>
+              <option>7:30 AM – 8:00 AM</option>
+              <option>8:00 AM – 8:30 AM</option>
+              <option>9:00 AM – 9:30 AM</option>
+              <option>10:00 AM – 10:30 AM</option>
+              <option>11:00 AM – 11:30 AM</option>
+              <option>12:00 PM – 12:30 PM</option>
+              <option>1:00 PM – 1:30 PM</option>
+              <option>2:00 PM – 2:30 PM</option>
+              <option>2:30 PM – 3:00 PM</option>
+              <option>3:00 PM – 3:30 PM</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Reason for Visit <span class="text-primary">*</span></label>
+            <select required name="reason" class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm transition-all bg-white">
+              <option value="">Select a Reason</option>
+              <option>Academic Planning / Scheduling</option>
+              <option>College &amp; Career Guidance</option>
+              <option>Scholarship / Financial Aid</option>
+              <option>Personal / Social-Emotional Support</option>
+              <option>Transcript / Records Request</option>
+              <option>Credit Recovery</option>
+              <option>Graduation Requirements</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Additional Notes</label>
+            <textarea name="additionalNotes" rows="4" placeholder="Share any details that would help your counselor prepare for your appointment..."
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm transition-all resize-none"></textarea>
+          </div>
+        </div>
+
+        <!-- File Attachments -->
+        <div class="px-6 py-4 border-t border-b border-zinc-100 bg-primary/5">
+          <h5 class="font-bold text-sm uppercase tracking-wider text-primary">
+            Attach Documents
+            <span class="font-normal text-zinc-500 normal-case tracking-normal">(optional)</span>
+          </h5>
+        </div>
+        <div class="p-6">
+          <p class="text-sm text-zinc-600 mb-4">
+            You may attach forms, documents, or files relevant to your appointment (e.g. schedule request forms, college applications, letters).
+          </p>
+          <div id="drop-zone"
+            class="file-drop-zone border-2 border-dashed rounded-lg p-6 text-center cursor-pointer"
+            style="border-color: #8B1A2B66;"
+            onclick="document.getElementById('file-input').click()"
+            ondragover="handleDragOver(event)"
+            ondragleave="handleDragLeave(event)"
+            ondrop="handleDrop(event)">
+            <div class="text-3xl mb-2">📎</div>
+            <p class="text-sm font-medium text-zinc-700">Click to browse or drag files here</p>
+            <p class="text-xs text-zinc-500 mt-1">PDF, DOC, DOCX, JPG, PNG — Max 10MB each</p>
+            <input id="file-input" type="file" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="hidden" onchange="handleFileSelect(event)" />
+          </div>
+
+          <div id="file-list" class="mt-4 space-y-2"></div>
+        </div>
+
+        <!-- Submit -->
+        <div class="px-6 py-5 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-4 bg-zinc-50">
+          <p class="text-xs text-zinc-500">
+            Fields marked with <span class="text-primary font-bold">*</span> are required.
+            Your counselor will confirm the appointment time with you directly.
+          </p>
+          <button type="submit"
+            class="w-full sm:w-auto px-8 py-3 bg-primary font-bold text-sm uppercase tracking-wider text-white rounded hover:opacity-90 transition-opacity">
+            Submit Request
+          </button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary text-white mt-auto">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center font-bold text-sm">MC</div>
+          <div>
+            <p class="font-bold text-sm">McCreary Central High School</p>
+            <p class="text-white/60 text-xs italic">A Great Place to Learn</p>
+          </div>
+        </div>
+        <p class="text-white/70 text-sm leading-relaxed">
+          Serving the students of McCreary County, Kentucky with excellence in education and student support.
+        </p>
+      </div>
+      <div>
+        <h6 class="font-bold text-sm uppercase tracking-wider mb-4 text-gold">Counseling Office</h6>
+        <div class="space-y-2 text-sm text-white/70">
+          <p>Room 105 — Main Building</p>
+          <p>(606) 376-2991</p>
+          <p>Mon–Fri: 7:30 AM – 3:30 PM</p>
+        </div>
+      </div>
+      <div>
+        <h6 class="font-bold text-sm uppercase tracking-wider mb-4 text-gold">Quick Links</h6>
+        <ul class="space-y-2 text-sm text-white/70">
+          <li><a href="https://kyca.infinitecampus.org" target="_blank" class="hover:text-white transition-colors">Infinite Campus</a></li>
+          <li><a href="https://www.parchment.com/" target="_blank" class="hover:text-white transition-colors">Request Transcript</a></li>
+          <li><a href="https://www.mccreary.k12.ky.us/" target="_blank" class="hover:text-white transition-colors">District Homepage</a></li>
+          <li><a href="https://kyschoolreportcard.com" target="_blank" class="hover:text-white transition-colors">KY School Report Card</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 px-4 md:px-8 py-4 text-center text-white/50 text-xs">
+      © 2025 McCreary Central High School — McCreary County Schools, Kentucky
+    </div>
+  </footer>
+
+  <script>
+    // ── Tab / Section Switching ──────────────────────────────────────────
+    function showSection(name) {
+      ['resources', 'counselors', 'appointment'].forEach(function(s) {
+        var panel = document.getElementById('panel-' + s);
+        var tab   = document.getElementById('tab-' + s);
+        if (s === name) {
+          panel.classList.add('active');
+          tab.style.backgroundColor = '#C49A2A';
+          tab.style.border = 'none';
+        } else {
+          panel.classList.remove('active');
+          tab.style.backgroundColor = 'rgba(255,255,255,0.15)';
+          tab.style.border = '1px solid rgba(255,255,255,0.3)';
+        }
+      });
+    }
+
+    // ── File Handling ────────────────────────────────────────────────────
+    var attachedFiles = [];
+
+    function fileIcon(name) {
+      if (/\.pdf$/i.test(name))           return '📄';
+      if (/\.(jpg|jpeg|png)$/i.test(name)) return '🖼️';
+      return '📝';
+    }
+
+    function renderFiles() {
+      var list = document.getElementById('file-list');
+      list.innerHTML = '';
+      attachedFiles.forEach(function(file, i) {
+        var row = document.createElement('div');
+        row.className = 'flex items-center justify-between bg-zinc-50 border border-zinc-200 rounded px-4 py-2.5';
+        row.innerHTML =
+          '<div class="flex items-center gap-3 min-w-0">' +
+            '<span class="text-lg shrink-0">' + fileIcon(file.name) + '</span>' +
+            '<div class="min-w-0">' +
+              '<p class="text-sm font-medium text-zinc-800 truncate">' + escHtml(file.name) + '</p>' +
+              '<p class="text-xs text-zinc-500">' + (file.size / 1024).toFixed(1) + ' KB</p>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" onclick="removeFile(' + i + ')" ' +
+            'class="text-zinc-400 hover:text-red-500 transition-colors ml-4 shrink-0 text-xl leading-none">×</button>';
+        list.appendChild(row);
+      });
+    }
+
+    function escHtml(str) {
+      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function removeFile(i) {
+      attachedFiles.splice(i, 1);
+      renderFiles();
+    }
+
+    function handleFileSelect(e) {
+      Array.from(e.target.files).forEach(function(f){ attachedFiles.push(f); });
+      e.target.value = '';
+      renderFiles();
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById('drop-zone').classList.add('drag-over');
+    }
+
+    function handleDragLeave() {
+      document.getElementById('drop-zone').classList.remove('drag-over');
+    }
+
+    function handleDrop(e) {
+      e.preventDefault();
+      document.getElementById('drop-zone').classList.remove('drag-over');
+      Array.from(e.dataTransfer.files).forEach(function(f){ attachedFiles.push(f); });
+      renderFiles();
+    }
+
+    // ── Form Submit ──────────────────────────────────────────────────────
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('appt-form').classList.add('hidden');
+      var msg = document.getElementById('success-msg');
+      msg.classList.remove('hidden');
+      if (attachedFiles.length > 0) {
+        var p = document.getElementById('confirm-files');
+        p.textContent = attachedFiles.length + ' file' + (attachedFiles.length > 1 ? 's' : '') + ' attached successfully.';
+        p.classList.remove('hidden');
+      }
+      msg.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function resetForm() {
+      attachedFiles = [];
+      renderFiles();
+      document.getElementById('appt-form').reset();
+      document.getElementById('appt-form').classList.remove('hidden');
+      document.getElementById('success-msg').classList.add('hidden');
+      document.getElementById('confirm-files').classList.add('hidden');
+    }
+  </script>
+
+</body>
+</html>
