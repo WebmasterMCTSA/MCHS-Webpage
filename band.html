@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Band – McCreary Central High School</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#8B1A2B',
+            gold: '#C49A2A',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .section-panel { display: none; }
+    .section-panel.active { display: block; }
+    .card { transition: box-shadow 0.2s, transform 0.2s; }
+    .card:hover { box-shadow: 0 10px 25px rgba(0,0,0,0.12); transform: translateY(-2px); }
+    input:focus, select:focus, textarea:focus { outline: none; box-shadow: 0 0 0 2px #8B1A2B55; border-color: #8B1A2B; }
+    .accordion-body { display: none; }
+    .accordion-body.open { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 0.3s ease; }
+    .spotlight {
+      background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(196,154,42,0.18) 0%, transparent 70%),
+                  linear-gradient(160deg, #8B1A2B 0%, #5a0f1c 100%);
+    }
+  </style>
+</head>
+<body class="bg-white text-zinc-900 min-h-screen flex flex-col">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-primary text-white py-2 px-4 flex items-center justify-between gap-4 text-xs font-medium">
+    <p class="truncate">
+      2024-2025 KY Summative Assessment Results&nbsp;|&nbsp;Proficient Reading: 41%&nbsp;|&nbsp;Distinguished Reading: 28%&nbsp;|&nbsp;Proficient Math: 34%&nbsp;|&nbsp;Distinguished Math: 22%
+    </p>
+    <a href="https://kyschoolreportcard.com" target="_blank"
+       class="shrink-0 bg-white text-primary font-bold text-[10px] uppercase tracking-wider px-3 py-1 hover:bg-gold hover:text-white transition-colors">
+      See All Results
+    </a>
+  </div>
+
+  <!-- Header -->
+  <header class="px-4 md:px-8 py-5 flex flex-col md:flex-row justify-between items-center bg-white gap-4 border-b border-zinc-100">
+    <div class="flex items-center gap-5">
+      <div class="w-16 h-16 bg-primary/10 rounded-full border-2 border-primary flex items-center justify-center shrink-0">
+        <span class="text-primary font-bold text-lg tracking-tighter">MC</span>
+      </div>
+      <div>
+        <h1 class="text-xl md:text-2xl font-bold text-zinc-900">McCreary Central High School</h1>
+        <p class="text-primary text-sm italic font-medium">A Great Place to Learn</p>
+      </div>
+    </div>
+    <button onclick="showSection('signup'); setTimeout(()=>document.getElementById('signup-anchor').scrollIntoView({behavior:'smooth'}),50)"
+       class="bg-gold text-white font-bold text-xs uppercase tracking-wider px-5 py-2.5 hover:opacity-90 transition-opacity">
+      Sign Up
+    </button>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="bg-primary sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <ul class="flex items-center justify-center overflow-x-auto">
+        <li><a href="#" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">Academics</a></li>
+        <li><a href="#" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">Students</a></li>
+        <li><a href="#" class="block px-4 py-4 text-white/100 bg-white/10 font-bold text-[11px] tracking-widest uppercase whitespace-nowrap border-b-2 border-gold">Clubs &amp; Activities</a></li>
+        <li><a href="#" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">Directory</a></li>
+        <li><a href="https://www.mccreary.k12.ky.us/" target="_blank" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">District</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Breadcrumb -->
+  <div class="bg-zinc-50 border-b border-zinc-200 px-4 md:px-8 py-3">
+    <div class="max-w-7xl mx-auto">
+      <nav class="flex items-center gap-2 text-xs text-zinc-500">
+        <a href="#" class="text-primary hover:underline">Home</a>
+        <span>/</span>
+        <a href="#" class="text-primary hover:underline">Clubs &amp; Activities</a>
+        <span>/</span>
+        <span class="text-zinc-700 font-medium">Band</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="relative overflow-hidden spotlight py-16 px-4 md:px-8">
+    <div class="relative max-w-7xl mx-auto text-white text-center">
+      <div class="inline-flex items-center gap-2 bg-gold px-3 py-1 text-xs font-bold uppercase tracking-widest mb-4 rounded">
+        <span>&#9835;</span> Clubs &amp; Activities
+      </div>
+      <h2 class="text-4xl md:text-6xl font-bold mb-3 tracking-tight">Band</h2>
+      <p class="text-white/80 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+        Where every note matters. Join McCreary Central's award-winning band program and find your sound.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-6 mt-8 mb-10">
+        <div class="text-center">
+          <div class="text-3xl font-bold text-gold">3</div>
+          <div class="text-white/70 text-xs uppercase tracking-wider mt-1">Ensembles</div>
+        </div>
+        <div class="w-px bg-white/20 hidden sm:block"></div>
+        <div class="text-center">
+          <div class="text-3xl font-bold text-gold">Open</div>
+          <div class="text-white/70 text-xs uppercase tracking-wider mt-1">To All Grades</div>
+        </div>
+        <div class="w-px bg-white/20 hidden sm:block"></div>
+        <div class="text-center">
+          <div class="text-3xl font-bold text-gold">Free</div>
+          <div class="text-white/70 text-xs uppercase tracking-wider mt-1">To Join</div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button id="tab-about" onclick="showSection('about')"
+          class="tab-btn px-6 py-3 font-bold text-sm uppercase tracking-wider rounded bg-gold text-white">
+          About
+        </button>
+        <button id="tab-performances" onclick="showSection('performances')"
+          class="tab-btn px-6 py-3 font-bold text-sm uppercase tracking-wider rounded text-white border border-white/30"
+          style="background-color:rgba(255,255,255,0.15)">
+          Performances
+        </button>
+        <button id="tab-members" onclick="showSection('members')"
+          class="tab-btn px-6 py-3 font-bold text-sm uppercase tracking-wider rounded text-white border border-white/30"
+          style="background-color:rgba(255,255,255,0.15)">
+          Members &amp; Staff
+        </button>
+        <button id="tab-signup" onclick="showSection('signup'); setTimeout(()=>document.getElementById('signup-anchor').scrollIntoView({behavior:'smooth'}),50)"
+          class="tab-btn px-6 py-3 font-bold text-sm uppercase tracking-wider rounded text-white border border-white/30"
+          style="background-color:rgba(255,255,255,0.15)">
+          Sign Up
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 md:px-8 py-12">
+
+    <!-- ===== ABOUT ===== -->
+    <section id="panel-about" class="section-panel active fade-in">
+      <div class="mb-8">
+        <h3 class="text-2xl font-bold text-zinc-900 mb-1">About the Band</h3>
+        <div class="h-1 w-16 rounded bg-gold"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-5 text-zinc-700 leading-relaxed">
+          <p>
+            The McCreary Central High School Band is a premier instrumental music program dedicated to musical excellence, leadership, and community pride. Whether on the marching field or the concert stage, our students learn the value of hard work, discipline, and collaboration.
+          </p>
+          <p>
+            Students have the opportunity to participate in our award-winning Marching Band, Symphonic Concert Band, Jazz Band, and Pep Band. The program is designed to challenge experienced musicians while providing a welcoming environment for those looking to expand their musical horizons.
+          </p>
+          <p>
+            Beyond the music, the MCHS Band builds lifelong friendships and instills confidence that our students carry with them long after graduation.
+          </p>
+
+          <div class="mt-8">
+            <h4 class="text-lg font-bold text-zinc-900 mb-4">What We Offer</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">🥁</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Marching Band</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">High-energy field shows and Friday night football.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">🎺</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Concert Band</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Classical repertoire and formal spring performances.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">🎷</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Jazz Band</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Swing, blues, and improvisation ensembles.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">📣</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Pep Band</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Bringing the noise to basketball games and pep rallies.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">🚩</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Color Guard</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Visual artistry, dance, and flag spinning.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">🎖️</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Drum Major</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Student leadership and field conducting.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-5">
+          <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+            <div class="bg-primary px-5 py-3">
+              <h5 class="text-white font-bold text-sm uppercase tracking-wider">Rehearsal Info</h5>
+            </div>
+            <div class="p-5 space-y-3 text-sm text-zinc-700">
+              <div class="flex gap-3"><span class="shrink-0">📅</span><div><span class="font-semibold">Days:</span> Mon, Wed &amp; Fri</div></div>
+              <div class="flex gap-3"><span class="shrink-0">🕐</span><div><span class="font-semibold">Time:</span> 3:30 PM – 5:30 PM</div></div>
+              <div class="flex gap-3"><span class="shrink-0">📍</span><div><span class="font-semibold">Location:</span> Band Room / Football Field</div></div>
+              <div class="flex gap-3"><span class="shrink-0">💰</span><div><span class="font-semibold">Dues:</span> Free to join</div></div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+            <div class="bg-primary px-5 py-3">
+              <h5 class="text-white font-bold text-sm uppercase tracking-wider">Band Director</h5>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center gap-4 mb-4">
+                <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white font-bold shrink-0">JP</div>
+                <div>
+                  <p class="font-bold text-zinc-900">Mr. James Powell</p>
+                  <span class="text-xs bg-gold text-white px-2 py-0.5 rounded font-bold uppercase tracking-wider">Band Director</span>
+                </div>
+              </div>
+              <div class="space-y-2 text-sm text-zinc-700">
+                <div class="flex items-center gap-2">
+                  <span>✉</span>
+                  <a href="mailto:jpowell@mccreary.k12.ky.us" class="text-primary hover:underline">jpowellATmccreary.k12.ky.us</a>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span>📞</span>
+                  <span>(606) 376-2991 ext. 210</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-gold rounded-lg p-5 text-white text-center">
+            <div class="text-3xl mb-2">🎺</div>
+            <p class="font-bold text-sm mb-1">Ready to join the band?</p>
+            <p class="text-white/80 text-xs mb-4">Sign up for auditions or just show up to a rehearsal!</p>
+            <button onclick="showSection('signup'); setTimeout(()=>document.getElementById('signup-anchor').scrollIntoView({behavior:'smooth'}),50)"
+              class="w-full py-2 bg-white text-gold font-bold text-xs uppercase tracking-wider rounded hover:opacity-90 transition-opacity">
+              Sign Up Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PERFORMANCES ===== -->
+    <section id="panel-performances" class="section-panel fade-in">
+      <div class="mb-8">
+        <h3 class="text-2xl font-bold text-zinc-900 mb-1">Performances</h3>
+        <div class="h-1 w-16 rounded bg-gold"></div>
+        <p class="mt-3 text-zinc-600">Catch the McCreary Central Band live in action throughout the year.</p>
+      </div>
+
+      <!-- Upcoming -->
+      <div class="rounded-lg overflow-hidden border border-zinc-200 shadow-sm mb-10">
+        <div class="bg-primary px-6 py-3 flex items-center gap-2">
+          <span class="text-gold text-sm font-bold uppercase tracking-wider">&#9733; Upcoming Performance</span>
+        </div>
+        <div class="p-6 md:p-8 flex flex-col md:flex-row gap-8 items-start">
+          <div class="w-full md:w-48 h-48 shrink-0 rounded-lg flex flex-col items-center justify-center text-white text-center"
+               style="background: linear-gradient(135deg,#8B1A2B,#5a0f1c);">
+            <div class="text-5xl mb-2">🎺</div>
+            <p class="font-bold text-sm uppercase tracking-wide">Spring 2026</p>
+            <p class="text-white/70 text-xs">Concert</p>
+          </div>
+          <div class="flex-1">
+            <div class="inline-block bg-gold text-white text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded mb-3">Spring Concert</div>
+            <h4 class="text-2xl font-bold text-zinc-900 mb-2">Spring Concert 2026</h4>
+            <p class="text-zinc-600 text-sm leading-relaxed mb-4">
+              Join us for an evening of music featuring our Concert Band, Jazz Band, and Chamber Ensemble. Featuring works from the classical and contemporary repertoire performed by the talented students of McCreary Central.
+            </p>
+            <div class="flex flex-wrap gap-4 text-sm text-zinc-700 mb-5">
+              <div class="flex items-center gap-2"><span>📅</span><span><strong>Date:</strong> May 9, 2026</span></div>
+              <div class="flex items-center gap-2"><span>📍</span><span><strong>Venue:</strong> MCHS Auditorium</span></div>
+              <div class="flex items-center gap-2"><span>🎟️</span><span><strong>Tickets:</strong> $5 Students / $8 Adults</span></div>
+            </div>
+            <button onclick="showSection('signup'); setTimeout(()=>document.getElementById('signup-anchor').scrollIntoView({behavior:'smooth'}),50)"
+              class="bg-primary text-white px-5 py-2.5 font-bold text-xs uppercase tracking-wider rounded hover:opacity-90 transition-opacity">
+              Sign Up to Participate
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Past Performances -->
+      <h4 class="text-lg font-bold text-zinc-900 mb-4">Past Performances</h4>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <div class="card bg-white border border-zinc-200 rounded-lg overflow-hidden" style="border-top:3px solid #8B1A2B">
+          <div class="bg-zinc-50 h-32 flex items-center justify-center text-5xl">🥁</div>
+          <div class="p-5">
+            <span class="text-xs font-bold text-primary uppercase tracking-wider">Fall 2025 — Competition</span>
+            <h5 class="font-bold text-zinc-900 mt-1 mb-1">Marching Band Competition</h5>
+            <p class="text-xs text-zinc-600">Earned straight Superior ratings at the KMEA regional competition. October 18, 2025 · Corbin High School.</p>
+          </div>
+        </div>
+
+        <div class="card bg-white border border-zinc-200 rounded-lg overflow-hidden" style="border-top:3px solid #8B1A2B">
+          <div class="bg-zinc-50 h-32 flex items-center justify-center text-5xl">🎺</div>
+          <div class="p-5">
+            <span class="text-xs font-bold text-primary uppercase tracking-wider">Fall 2025 — Concert</span>
+            <h5 class="font-bold text-zinc-900 mt-1 mb-1">Fall Concert 2025</h5>
+            <p class="text-xs text-zinc-600">Annual Fall Concert featuring all ensembles and holiday selections. November 14, 2025 · MCHS Auditorium.</p>
+          </div>
+        </div>
+
+        <div class="card bg-white border border-zinc-200 rounded-lg overflow-hidden" style="border-top:3px solid #8B1A2B">
+          <div class="bg-zinc-50 h-32 flex items-center justify-center text-5xl">🎷</div>
+          <div class="p-5">
+            <span class="text-xs font-bold text-primary uppercase tracking-wider">Spring 2025 — Concert</span>
+            <h5 class="font-bold text-zinc-900 mt-1 mb-1">Spring Concert 2025</h5>
+            <p class="text-xs text-zinc-600">Spring showcase featuring all four ensembles and solo performances. April 26, 2025 · MCHS Auditorium.</p>
+          </div>
+        </div>
+
+        <div class="card bg-white border border-zinc-200 rounded-lg overflow-hidden" style="border-top:3px solid #8B1A2B">
+          <div class="bg-zinc-50 h-32 flex items-center justify-center text-5xl">📣</div>
+          <div class="p-5">
+            <span class="text-xs font-bold text-primary uppercase tracking-wider">2024–25 — Pep Band</span>
+            <h5 class="font-bold text-zinc-900 mt-1 mb-1">Pep Band Season 2024–25</h5>
+            <p class="text-xs text-zinc-600">Supported all home basketball games and school spirit events throughout the 2024–25 school year.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FAQ -->
+      <div class="mt-12">
+        <h4 class="text-lg font-bold text-zinc-900 mb-5">Frequently Asked Questions</h4>
+        <div class="space-y-2">
+
+          <div class="border border-zinc-200 rounded-lg overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 font-semibold text-zinc-800 flex justify-between items-center hover:bg-zinc-50 transition-colors text-sm">
+              Do I need experience to join the band?
+              <span class="text-primary font-bold text-lg accordion-icon">+</span>
+            </button>
+            <div class="accordion-body px-5 pb-4 text-sm text-zinc-600">
+              No prior experience is necessary for certain ensembles like the beginning Concert Band. However, Marching Band and Jazz Band typically require basic proficiency with an instrument or a willingness to learn quickly during summer band camp.
+            </div>
+          </div>
+
+          <div class="border border-zinc-200 rounded-lg overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 font-semibold text-zinc-800 flex justify-between items-center hover:bg-zinc-50 transition-colors text-sm">
+              How much time does Marching Band require?
+              <span class="text-primary font-bold text-lg accordion-icon">+</span>
+            </button>
+            <div class="accordion-body px-5 pb-4 text-sm text-zinc-600">
+              Marching Band is a significant commitment. We have a 2-week summer band camp in August, after-school rehearsals 3 days a week in the fall, and performances at all home football games plus 3–4 Saturday competitions.
+            </div>
+          </div>
+
+          <div class="border border-zinc-200 rounded-lg overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 font-semibold text-zinc-800 flex justify-between items-center hover:bg-zinc-50 transition-colors text-sm">
+              Do I need my own instrument?
+              <span class="text-primary font-bold text-lg accordion-icon">+</span>
+            </button>
+            <div class="accordion-body px-5 pb-4 text-sm text-zinc-600">
+              While owning your own instrument is encouraged, the school has a limited inventory of larger instruments (tubas, baritones, percussion, etc.) available for rental for a small maintenance fee. Speak with Mr. Powell for details.
+            </div>
+          </div>
+
+          <div class="border border-zinc-200 rounded-lg overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 font-semibold text-zinc-800 flex justify-between items-center hover:bg-zinc-50 transition-colors text-sm">
+              Can I join mid-year?
+              <span class="text-primary font-bold text-lg accordion-icon">+</span>
+            </button>
+            <div class="accordion-body px-5 pb-4 text-sm text-zinc-600">
+              Concert Band and Jazz Band occasionally accept members mid-year if there are open spots in your section. Marching Band forms in the summer and cannot take new members mid-season due to visual field drill requirements.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MEMBERS & STAFF ===== -->
+    <section id="panel-members" class="section-panel fade-in">
+      <div class="mb-8">
+        <h3 class="text-2xl font-bold text-zinc-900 mb-1">Members &amp; Staff</h3>
+        <div class="h-1 w-16 rounded bg-gold"></div>
+      </div>
+
+      <h4 class="text-lg font-bold text-zinc-900 mb-4">Faculty &amp; Staff</h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+
+        <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+          <div class="h-2 bg-primary"></div>
+          <div class="p-6">
+            <div class="flex items-start gap-4 mb-5">
+              <div class="w-14 h-14 rounded-full bg-primary flex items-center justify-center text-white font-bold shrink-0">JP</div>
+              <div>
+                <h5 class="font-bold text-zinc-900">Mr. James Powell</h5>
+                <span class="text-xs bg-primary text-white px-2 py-0.5 rounded font-bold uppercase tracking-wider">Band Director</span>
+              </div>
+            </div>
+            <p class="text-sm text-zinc-600 mb-4">Mr. Powell has directed the McCreary Central Band program for over 12 years, leading the ensemble to multiple Superior ratings at regional competitions. He holds a degree in Music Education from Eastern Kentucky University.</p>
+            <div class="space-y-2 text-sm text-zinc-700">
+              <div class="flex items-center gap-2"><span>✉</span><a href="mailto:jpowell@mccreary.k12.ky.us" class="text-primary hover:underline">jpowellATmccreary.k12.ky.us</a></div>
+              <div class="flex items-center gap-2"><span>📞</span><span>(606) 376-2991 ext. 210</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+          <div class="h-2 bg-primary"></div>
+          <div class="p-6">
+            <div class="flex items-start gap-4 mb-5">
+              <div class="w-14 h-14 rounded-full bg-gold flex items-center justify-center text-white font-bold shrink-0">KL</div>
+              <div>
+                <h5 class="font-bold text-zinc-900">Ms. Karen Liu</h5>
+                <span class="text-xs bg-gold text-white px-2 py-0.5 rounded font-bold uppercase tracking-wider">Assistant Director / Color Guard</span>
+              </div>
+            </div>
+            <p class="text-sm text-zinc-600 mb-4">Ms. Liu oversees the color guard program and assists with the Concert Band. She is a former collegiate color guard captain and brings passion and precision to every rehearsal.</p>
+            <div class="space-y-2 text-sm text-zinc-700">
+              <div class="flex items-center gap-2"><span>✉</span><a href="mailto:kliu@mccreary.k12.ky.us" class="text-primary hover:underline">kliuATmccreary.k12.ky.us</a></div>
+              <div class="flex items-center gap-2"><span>📞</span><span>(606) 376-2991 ext. 211</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+          <div class="h-2 bg-primary"></div>
+          <div class="p-6">
+            <div class="flex items-start gap-4 mb-5">
+              <div class="w-14 h-14 rounded-full bg-primary flex items-center justify-center text-white font-bold shrink-0">DM</div>
+              <div>
+                <h5 class="font-bold text-zinc-900">Mr. David Marsh</h5>
+                <span class="text-xs bg-primary text-white px-2 py-0.5 rounded font-bold uppercase tracking-wider">Percussion Instructor</span>
+              </div>
+            </div>
+            <p class="text-sm text-zinc-600 mb-4">Mr. Marsh leads the percussion section for both the Marching Band and Concert Band, specializing in mallet technique and drumline ensemble work.</p>
+            <div class="space-y-2 text-sm text-zinc-700">
+              <div class="flex items-center gap-2"><span>✉</span><a href="mailto:dmarsh@mccreary.k12.ky.us" class="text-primary hover:underline">dmarshATmccreary.k12.ky.us</a></div>
+              <div class="flex items-center gap-2"><span>📞</span><span>(606) 376-2991 ext. 212</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <h4 class="text-lg font-bold text-zinc-900 mb-4">2025–2026 Student Officers</h4>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-10">
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-primary mx-auto flex items-center justify-center text-white font-bold mb-2">DM</div>
+          <p class="font-bold text-zinc-900 text-sm">Drum Major</p>
+          <p class="text-xs text-zinc-500 mt-0.5">12th Grade</p>
+        </div>
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-primary mx-auto flex items-center justify-center text-white font-bold mb-2">AD</div>
+          <p class="font-bold text-zinc-900 text-sm">Asst. Drum Major</p>
+          <p class="text-xs text-zinc-500 mt-0.5">11th Grade</p>
+        </div>
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-gold mx-auto flex items-center justify-center text-white font-bold mb-2">BL</div>
+          <p class="font-bold text-zinc-900 text-sm">Brass Section Leader</p>
+          <p class="text-xs text-zinc-500 mt-0.5">12th Grade · Trumpet</p>
+        </div>
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-gold mx-auto flex items-center justify-center text-white font-bold mb-2">WL</div>
+          <p class="font-bold text-zinc-900 text-sm">Woodwinds Leader</p>
+          <p class="text-xs text-zinc-500 mt-0.5">11th Grade · Flute</p>
+        </div>
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-gold mx-auto flex items-center justify-center text-white font-bold mb-2">PL</div>
+          <p class="font-bold text-zinc-900 text-sm">Percussion Leader</p>
+          <p class="text-xs text-zinc-500 mt-0.5">10th Grade · Snare</p>
+        </div>
+      </div>
+
+      <div class="bg-primary rounded-lg p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <h4 class="text-xl font-bold mb-1">Want to march with us?</h4>
+          <p class="text-white/80 text-sm">We're always looking for dedicated students to join the tradition of excellence. Rehearsals Mon/Wed/Fri at 3:30 PM in the Band Room.</p>
+        </div>
+        <button onclick="showSection('signup'); setTimeout(()=>document.getElementById('signup-anchor').scrollIntoView({behavior:'smooth'}),50)"
+          class="shrink-0 bg-gold text-white px-6 py-3 font-bold text-sm uppercase tracking-wider rounded hover:opacity-90 transition-opacity">
+          Sign Up
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== SIGN UP ===== -->
+    <section id="panel-signup" class="section-panel fade-in">
+      <div id="signup-anchor" class="mb-8">
+        <h3 class="text-2xl font-bold text-zinc-900 mb-1">Band Sign-Up</h3>
+        <div class="h-1 w-16 rounded bg-gold"></div>
+        <p class="mt-3 text-zinc-600">
+          Interested in joining the band? Fill out this form to get placed on our contact list for upcoming auditions and band camp information.
+        </p>
+      </div>
+
+      <!-- Info cards -->
+      <div class="flex flex-col sm:flex-row gap-4 mb-8">
+        <div class="flex-1 bg-zinc-50 border border-zinc-200 rounded-lg p-4 flex items-center gap-3">
+          <span class="text-2xl">📅</span>
+          <div><p class="font-bold text-zinc-900 text-sm">Try-Out Dates</p><p class="text-xs text-zinc-600">August 25–26, 2026 · 3:30 PM</p></div>
+        </div>
+        <div class="flex-1 bg-zinc-50 border border-zinc-200 rounded-lg p-4 flex items-center gap-3">
+          <span class="text-2xl">📍</span>
+          <div><p class="font-bold text-zinc-900 text-sm">Location</p><p class="text-xs text-zinc-600">MCHS Band Room</p></div>
+        </div>
+        <div class="flex-1 bg-zinc-50 border border-zinc-200 rounded-lg p-4 flex items-center gap-3">
+          <span class="text-2xl">🎺</span>
+          <div><p class="font-bold text-zinc-900 text-sm">What to Bring</p><p class="text-xs text-zinc-600">Your instrument, comfortable clothes &amp; water</p></div>
+        </div>
+      </div>
+
+      <!-- Success -->
+      <div id="signup-success" class="hidden text-center py-16 bg-white border border-zinc-200 rounded-lg fade-in">
+        <div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-white text-2xl mx-auto mb-5">✓</div>
+        <h4 class="text-xl font-bold text-zinc-900 mb-2">Sign-Up Received!</h4>
+        <p class="text-zinc-600 max-w-md mx-auto mb-6">Thank you! Mr. Powell will reach out with audition details and band camp information.</p>
+        <button onclick="resetSignupForm()" class="px-6 py-2.5 bg-primary font-bold text-sm uppercase tracking-wider text-white rounded hover:opacity-90 transition-opacity">
+          Submit Another Entry
+        </button>
+      </div>
+
+      <!-- Form -->
+      <form id="signup-form" onsubmit="handleSignupSubmit(event)" class="bg-white border border-zinc-200 rounded-lg overflow-hidden">
+
+        <div class="px-6 py-4 border-b border-zinc-100 bg-primary/5">
+          <h5 class="font-bold text-sm uppercase tracking-wider text-primary">Student Information</h5>
+        </div>
+        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Full Name <span class="text-primary">*</span></label>
+            <input required name="name" type="text" placeholder="First and Last Name"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Grade Level <span class="text-primary">*</span></label>
+            <select required name="grade" class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm bg-white">
+              <option value="">Select Grade</option>
+              <option>9th Grade</option>
+              <option>10th Grade</option>
+              <option>11th Grade</option>
+              <option>12th Grade</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Phone Number <span class="text-primary">*</span></label>
+            <input required name="phone" type="tel" placeholder="(606) 555-0000"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Email Address <span class="text-primary">*</span></label>
+            <input required name="email" type="email" placeholder="student@mccreary.k12.ky.us"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm" />
+          </div>
+        </div>
+
+        <div class="px-6 py-4 border-t border-b border-zinc-100 bg-primary/5">
+          <h5 class="font-bold text-sm uppercase tracking-wider text-primary">Band Preferences</h5>
+        </div>
+        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Primary Interest <span class="text-primary">*</span></label>
+            <select required name="interest" class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm bg-white">
+              <option value="">Select an Option</option>
+              <option>Marching Band</option>
+              <option>Concert Band</option>
+              <option>Jazz Band</option>
+              <option>Color Guard</option>
+              <option>Drum Major Tryout</option>
+              <option>Open to Anything</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Instrument (if applicable)</label>
+            <input name="instrument" type="text" placeholder="e.g. Trumpet, Snare, Flute"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Prior Experience</label>
+            <select name="experience" class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm bg-white">
+              <option value="">None / First-Timer</option>
+              <option>1 Year</option>
+              <option>2–3 Years</option>
+              <option>4+ Years</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Additional Notes or Questions</label>
+            <textarea name="notes" rows="4" placeholder="Tell us anything else we should know — instruments you play, scheduling conflicts, questions for Mr. Powell, etc."
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm resize-none"></textarea>
+          </div>
+        </div>
+
+        <div class="px-6 py-5 border-t border-zinc-100 bg-zinc-50 flex items-center justify-between gap-4">
+          <p class="text-xs text-zinc-500">Fields marked <span class="text-primary font-bold">*</span> are required.</p>
+          <button type="submit"
+            class="bg-primary text-white px-8 py-3 font-bold text-sm uppercase tracking-wider rounded hover:opacity-90 transition-opacity">
+            Submit Registration
+          </button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-zinc-900 text-white mt-16">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 bg-primary/40 rounded-full border border-primary/60 flex items-center justify-center text-white font-bold text-xs">MC</div>
+          <div>
+            <p class="font-bold">McCreary Central High School</p>
+            <p class="text-zinc-400 text-xs">A Great Place to Learn</p>
+          </div>
+        </div>
+        <p class="text-zinc-400 text-xs leading-relaxed">McCreary County School District<br/>
+          Pine Knot, KY 42635</p>
+      </div>
+      <div>
+        <p class="font-bold text-white mb-3 uppercase tracking-wider text-xs">Band Contact</p>
+        <p class="text-zinc-400">Mr. James Powell, Director</p>
+        <p class="text-zinc-400">jpowellATmccreary.k12.ky.us</p>
+        <p class="text-zinc-400">(606) 376-2991 ext. 210</p>
+        <p class="text-zinc-400 mt-2">Rehearsals: Mon / Wed / Fri · 3:30–5:30 PM</p>
+      </div>
+      <div>
+        <p class="font-bold text-white mb-3 uppercase tracking-wider text-xs">Quick Links</p>
+        <ul class="space-y-1 text-zinc-400">
+          <li><a href="https://www.mccreary.k12.ky.us/" target="_blank" class="hover:text-gold transition-colors">District Website</a></li>
+          <li><a href="https://kyschoolreportcard.com" target="_blank" class="hover:text-gold transition-colors">KY School Report Card</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-zinc-800 py-4 text-center text-xs text-zinc-500">
+      &copy; 2025–2026 McCreary County School District. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('.section-panel').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.style.backgroundColor = 'rgba(255,255,255,0.15)';
+        btn.style.boxShadow = '';
+        btn.classList.remove('bg-gold');
+      });
+      const panel = document.getElementById('panel-' + id);
+      const btn   = document.getElementById('tab-' + id);
+      if (panel) panel.classList.add('active');
+      if (btn) {
+        btn.style.backgroundColor = '#C49A2A';
+        btn.style.boxShadow = '0 4px 12px rgba(0,0,0,0.2)';
+      }
+    }
+
+    function toggleAccordion(btn) {
+      const body = btn.nextElementSibling;
+      const icon = btn.querySelector('.accordion-icon');
+      const isOpen = body.classList.contains('open');
+      document.querySelectorAll('.accordion-body.open').forEach(el => {
+        el.classList.remove('open');
+        el.previousElementSibling.querySelector('.accordion-icon').textContent = '+';
+      });
+      if (!isOpen) {
+        body.classList.add('open');
+        icon.textContent = '−';
+      }
+    }
+
+    function handleSignupSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('signup-form');
+      const success = document.getElementById('signup-success');
+      form.classList.add('hidden');
+      success.classList.remove('hidden');
+    }
+
+    function resetSignupForm() {
+      const form = document.getElementById('signup-form');
+      const success = document.getElementById('signup-success');
+      form.reset();
+      form.classList.remove('hidden');
+      success.classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
