@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TSA – Technology Student Association | McCreary Central High School</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#002F6C', /* TSA Navy */
+            scarlet: '#C8102E', /* TSA Scarlet Red */
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .section-panel { display: none; }
+    .section-panel.active { display: block; }
+    .card { transition: box-shadow 0.2s, transform 0.2s; }
+    .card:hover { box-shadow: 0 10px 25px rgba(0,0,0,0.12); transform: translateY(-2px); }
+    input:focus, select:focus, textarea:focus { outline: none; box-shadow: 0 0 0 2px #C8102E55; border-color: #C8102E; }
+    .accordion-body { display: none; }
+    .accordion-body.open { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 0.3s ease; }
+    .spotlight {
+      background:
+        radial-gradient(ellipse 60% 40% at 50% 0%, rgba(200,16,46,0.35) 0%, transparent 70%),
+        linear-gradient(160deg, #002F6C 0%, #001a3d 100%);
+    }
+    .circuit-bg {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+  </style>
+</head>
+<body class="bg-white text-zinc-900 min-h-screen flex flex-col">
+  <!-- Top Announcement Bar -->
+  <div class="bg-primary text-white py-2 px-4 flex items-center justify-between gap-4 text-xs font-medium">
+    <p class="truncate">
+      2024-2025 KY Summative Assessment Results&nbsp;|&nbsp;Proficient Reading: 41%&nbsp;|&nbsp;Distinguished Reading: 28%&nbsp;|&nbsp;Proficient Math: 34%&nbsp;|&nbsp;Distinguished Math: 22%
+    </p>
+    <a href="https://kyschoolreportcard.com" target="_blank"
+       class="shrink-0 bg-scarlet text-white font-bold text-[10px] uppercase tracking-wider px-3 py-1 hover:bg-white hover:text-primary transition-colors">
+      See All Results
+    </a>
+  </div>
+  <!-- Header -->
+  <header class="px-4 md:px-8 py-5 flex flex-col md:flex-row justify-between items-center bg-white gap-4 border-b border-zinc-100">
+    <div class="flex items-center gap-5">
+      <div class="w-16 h-16 bg-primary/10 rounded-full border-2 border-primary flex items-center justify-center shrink-0">
+        <span class="text-primary font-bold text-lg tracking-tighter">MC</span>
+      </div>
+      <div>
+        <h1 class="text-xl md:text-2xl font-bold text-zinc-900">McCreary Central High School</h1>
+        <p class="text-primary text-sm italic font-medium">A Great Place to Learn</p>
+      </div>
+    </div>
+    <button onclick="showSection('signup'); setTimeout(()=>document.getElementById('signup-anchor').scrollIntoView({behavior:'smooth'}),50)"
+       class="bg-scarlet text-white font-bold text-xs uppercase tracking-wider px-5 py-2.5 hover:opacity-90 transition-opacity">
+      Join TSA
+    </button>
+  </header>
+  <!-- Navigation -->
+  <nav class="bg-primary sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <ul class="flex items-center justify-center overflow-x-auto">
+        <li><a href="#" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">Academics</a></li>
+        <li><a href="#" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">Students</a></li>
+        <li><a href="#" class="block px-4 py-4 text-white bg-white/10 font-bold text-[11px] tracking-widest uppercase whitespace-nowrap border-b-2 border-scarlet">Clubs &amp; Activities</a></li>
+        <li><a href="#" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">Directory</a></li>
+        <li><a href="https://www.mccreary.k12.ky.us/" target="_blank" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">District</a></li>
+      </ul>
+    </div>
+  </nav>
+  <!-- Breadcrumb -->
+  <div class="bg-zinc-50 border-b border-zinc-200 px-4 md:px-8 py-3">
+    <div class="max-w-7xl mx-auto">
+      <nav class="flex items-center gap-2 text-xs text-zinc-500">
+        <a href="#" class="text-primary hover:underline">Home</a>
+        <span>/</span>
+        <a href="#" class="text-primary hover:underline">Clubs &amp; Activities</a>
+        <span>/</span>
+        <span class="text-zinc-700 font-medium">TSA</span>
+      </nav>
+    </div>
+  </div>
+  <!-- Hero -->
+  <div class="relative overflow-hidden spotlight py-16 px-4 md:px-8">
+    <div class="absolute inset-0 circuit-bg opacity-60"></div>
+    <div class="relative max-w-7xl mx-auto text-white text-center">
+      <div class="inline-flex items-center gap-2 bg-scarlet text-white px-3 py-1 text-xs font-bold uppercase tracking-widest mb-4 rounded">
+        <span>⚙</span> Clubs &amp; Activities
+      </div>
+      <h2 class="text-4xl md:text-6xl font-bold mb-3 tracking-tight">TSA</h2>
+      <p class="text-white/80 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+        Technology Student Association. TSA empowers McCreary Central students pursuing STEM careers through engineering challenges, coding, robotics, design, leadership, and competitive events.
+      </p>
+      <div class="flex flex-wrap justify-center gap-6 mt-8 mb-10">
+        <div class="text-center">
+          <div class="text-3xl font-bold text-scarlet">9–12</div>
+          <div class="text-white/70 text-xs uppercase tracking-wider mt-1">Open Grades</div>
+        </div>
+        <div class="w-px bg-white/20 hidden sm:block"></div>
+        <div class="text-center">
+          <div class="text-3xl font-bold text-scarlet">50+</div>
+          <div class="text-white/70 text-xs uppercase tracking-wider mt-1">Active Members</div>
+        </div>
+        <div class="w-px bg-white/20 hidden sm:block"></div>
+        <div class="text-center">
+          <div class="text-3xl font-bold text-scarlet">$20</div>
+          <div class="text-white/70 text-xs uppercase tracking-wider mt-1">Annual Dues</div>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button id="tab-about" onclick="showSection('about')"
+          class="tab-btn px-6 py-3 font-bold text-sm uppercase tracking-wider rounded bg-scarlet text-white">
+          About
+        </button>
+        <button id="tab-events" onclick="showSection('events')"
+          class="tab-btn px-6 py-3 font-bold text-sm uppercase tracking-wider rounded text-white border border-white/30"
+          style="background-color:rgba(255,255,255,0.15)">
+          Events &amp; Competitions
+        </button>
+        <button id="tab-members" onclick="showSection('members')"
+          class="tab-btn px-6 py-3 font-bold text-sm uppercase tracking-wider rounded text-white border border-white/30"
+          style="background-color:rgba(255,255,255,0.15)">
+          Officers &amp; Sponsors
+        </button>
+        <button id="tab-signup" onclick="showSection('signup'); setTimeout(()=>document.getElementById('signup-anchor').scrollIntoView({behavior:'smooth'}),50)"
+          class="tab-btn px-6 py-3 font-bold text-sm uppercase tracking-wider rounded text-white border border-white/30"
+          style="background-color:rgba(255,255,255,0.15)">
+          Join
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- Main -->
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 md:px-8 py-12">
+    <!-- ===== ABOUT ===== -->
+    <section id="panel-about" class="section-panel active fade-in">
+      <div class="mb-8">
+        <h3 class="text-2xl font-bold text-zinc-900 mb-1">About TSA</h3>
+        <div class="h-1 w-16 rounded bg-scarlet"></div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-5 text-zinc-700 leading-relaxed">
+          <p>
+            The Technology Student Association (TSA) is a national career and technical student organization for middle and high school students engaged in STEM. Our McCreary Central chapter prepares students for careers in engineering, software development, cybersecurity, architecture, manufacturing, biotechnology, and beyond.
+          </p>
+          <p>
+            Members tackle hands-on challenges — building robots, designing mobile apps, engineering structures, producing video, and pitching original technical solutions to real-world problems. We compete at the regional, state, and national level.
+          </p>
+          <p>
+            Whether you want to be a software engineer, a mechanical designer, an architect, or a video game developer, TSA gives you the projects, the network, and the experience to get there.
+          </p>
+          <div class="mt-8">
+            <h4 class="text-lg font-bold text-zinc-900 mb-4">What We Do</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">🤖</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Robotics &amp; Engineering</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Build, code, and battle robots in VEX and TSA-sponsored challenges.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">💻</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Competitive Events</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">70+ events: Software Development, Webmaster, CAD, Cybersecurity, more.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">🛠️</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Maker Projects</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">3D printing, laser cutting, and prototyping in our maker lab.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">🎓</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Scholarships</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Access to TSA-sponsored STEM and engineering scholarship programs.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">📣</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Leadership</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Run for chapter office or attend the National TSA Conference.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">🏅</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Industry Skills</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Earn experience in CAD, Python, web dev, and project management.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-5">
+          <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+            <div class="bg-primary px-5 py-3">
+              <h5 class="text-white font-bold text-sm uppercase tracking-wider">Meeting Info</h5>
+            </div>
+            <div class="p-5 space-y-3 text-sm text-zinc-700">
+              <div class="flex gap-3"><span class="shrink-0">📅</span><div><span class="font-semibold">Day:</span> 2nd &amp; 4th Thursday</div></div>
+              <div class="flex gap-3"><span class="shrink-0">🕐</span><div><span class="font-semibold">Time:</span> 3:30 PM – 5:00 PM</div></div>
+              <div class="flex gap-3"><span class="shrink-0">📍</span><div><span class="font-semibold">Location:</span> Engineering / Maker Lab, Room 207</div></div>
+              <div class="flex gap-3"><span class="shrink-0">💰</span><div><span class="font-semibold">Dues:</span> $20 per year</div></div>
+            </div>
+          </div>
+          <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+            <div class="bg-primary px-5 py-3">
+              <h5 class="text-white font-bold text-sm uppercase tracking-wider">Chapter Advisor</h5>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center gap-4 mb-4">
+                <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white font-bold shrink-0">JM</div>
+                <div>
+                  <p class="font-bold text-zinc-900">Mr. Jason Morgan</p>
+                  <span class="text-xs bg-scarlet text-white px-2 py-0.5 rounded font-bold uppercase tracking-wider">TSA Advisor</span>
+                </div>
+              </div>
+              <div class="space-y-2 text-sm text-zinc-700">
+                <div class="flex items-center gap-2">
+                  <span>✉</span>
+                  <a href="mailto:jmorgan@mccreary.k12.ky.us" class="text-primary hover:underline">jmorganATmccreary.k12.ky.us</a>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span>📞</span>
+                  <span>(606) 376-2991 ext. 207</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-scarlet rounded-lg p-5 text-white text-center">
+            <div class="text-3xl mb-2">⚙</div>
+            <p class="font-bold text-sm mb-1">Future in STEM?</p>
+            <p class="text-white/80 text-xs mb-4">Membership is open to all MCHS students interested in engineering, tech, and design.</p>
+            <button onclick="showSection('signup'); setTimeout(()=>document.getElementById('signup-anchor').scrollIntoView({behavior:'smooth'}),50)"
+              class="w-full py-2 bg-white text-scarlet font-bold text-xs uppercase tracking-wider rounded hover:opacity-90 transition-opacity">
+              Join TSA
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===== EVENTS ===== -->
+    <section id="panel-events" class="section-panel fade-in">
+      <div class="mb-8">
+        <h3 class="text-2xl font-bold text-zinc-900 mb-1">Events &amp; Competitions</h3>
+        <div class="h-1 w-16 rounded bg-scarlet"></div>
+        <p class="mt-3 text-zinc-600">From the Kentucky State TSA Conference to the National TSA Conference — here's what our chapter has been up to.</p>
+      </div>
+      <!-- Upcoming -->
+      <div class="rounded-lg overflow-hidden border border-zinc-200 shadow-sm mb-10">
+        <div class="bg-primary px-6 py-3 flex items-center gap-2">
+          <span class="text-scarlet text-sm font-bold uppercase tracking-wider">⚙ Upcoming Event</span>
+        </div>
+        <div class="p-6 md:p-8 flex flex-col md:flex-row gap-8 items-start">
+          <div class="w-full md:w-48 h-48 shrink-0 rounded-lg flex flex-col items-center justify-center text-white text-center"
+               style="background: linear-gradient(135deg,#002F6C,#C8102E);">
+            <div class="text-5xl mb-2">🤖</div>
+            <p class="font-bold text-sm uppercase tracking-wide">Spring 2026</p>
+            <p class="text-white/70 text-xs">State Conference</p>
+          </div>
+          <div class="flex-1">
+            <div class="inline-block bg-scarlet text-white text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded mb-3">KY TSA STATE</div>
+            <h4 class="text-2xl font-bold text-zinc-900 mb-2">Kentucky TSA State Conference</h4>
+            <p class="text-zinc-600 text-sm leading-relaxed mb-4">
+              Our chapter will compete in events including Software Development, Webmaster, Engineering Design, Cybersecurity, CAD Architecture, and VEX Robotics. Top finishers qualify for the National TSA Conference in Orlando.
+            </p>
+            <div class="flex flex-wrap gap-4 text-sm text-zinc-700 mb-5">
+              <div class="flex items-center gap-2"><span>📅</span><span><strong>Date:</strong> March 19–21, 2026</span></div>
+              <div class="flex items-center gap-2"><span>📍</span><span><strong>Venue:</strong> Crowne Plaza, Louisville</span></div>
+              <div class="flex items-center gap-2"><span>🎟️</span><span><strong>Cost:</strong> $165 (fundraised)</span></div>
+            </div>
+            <button onclick="showSection('signup'); setTimeout(()=>document.getElementById('signup-anchor').scrollIntoView({behavior:'smooth'}),50)"
+              class="bg-primary text-white px-5 py-2.5 font-bold text-xs uppercase tracking-wider rounded hover:opacity-90 transition-opacity">
+              Sign Up to Compete
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Past Events -->
+      <h4 class="text-lg font-bold text-zinc-900 mb-4">Recent Events</h4>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="card bg-white border border-zinc-200 rounded-lg overflow-hidden" style="border-top:3px solid #C8102E">
+          <div class="bg-zinc-50 h-32 flex items-center justify-center text-5xl">🤖</div>
+          <div class="p-5">
+            <span class="text-xs font-bold text-primary uppercase tracking-wider">Fall 2025 — Competition</span>
+            <h5 class="font-bold text-zinc-900 mt-1 mb-1">VEX Robotics Scrimmage</h5>
+            <p class="text-xs text-zinc-600">MCHS hosted four area schools for a one-day VEX V5 scrimmage; our A-team took first in the Skills challenge. October 18, 2025.</p>
+          </div>
+        </div>
+        <div class="card bg-white border border-zinc-200 rounded-lg overflow-hidden" style="border-top:3px solid #C8102E">
+          <div class="bg-zinc-50 h-32 flex items-center justify-center text-5xl">🖨️</div>
+          <div class="p-5">
+            <span class="text-xs font-bold text-primary uppercase tracking-wider">Fall 2025 — Training</span>
+            <h5 class="font-bold text-zinc-900 mt-1 mb-1">3D Printing &amp; CAD Workshop</h5>
+            <p class="text-xs text-zinc-600">All chapter members completed a hands-on Fusion 360 + 3D printing workflow workshop in the maker lab.</p>
+          </div>
+        </div>
+        <div class="card bg-white border border-zinc-200 rounded-lg overflow-hidden" style="border-top:3px solid #C8102E">
+          <div class="bg-zinc-50 h-32 flex items-center justify-center text-5xl">🏫</div>
+          <div class="p-5">
+            <span class="text-xs font-bold text-primary uppercase tracking-wider">Fall 2025 — Outreach</span>
+            <h5 class="font-bold text-zinc-900 mt-1 mb-1">Elementary STEM Day</h5>
+            <p class="text-xs text-zinc-600">Ran coding, paper-circuit, and bridge-building stations for 3rd–5th graders at Pine Knot Elementary.</p>
+          </div>
+        </div>
+        <div class="card bg-white border border-zinc-200 rounded-lg overflow-hidden" style="border-top:3px solid #C8102E">
+          <div class="bg-zinc-50 h-32 flex items-center justify-center text-5xl">🏆</div>
+          <div class="p-5">
+            <span class="text-xs font-bold text-primary uppercase tracking-wider">Summer 2025 — National</span>
+            <h5 class="font-bold text-zinc-900 mt-1 mb-1">National TSA Conference</h5>
+            <p class="text-xs text-zinc-600">Four MCHS members competed in Orlando with a top-10 finish in Webmaster and semifinal in Software Development. June 28 – July 2, 2025.</p>
+          </div>
+        </div>
+      </div>
+      <!-- FAQ -->
+      <div class="mt-12">
+        <h4 class="text-lg font-bold text-zinc-900 mb-5">Frequently Asked Questions</h4>
+        <div class="space-y-2">
+          <div class="border border-zinc-200 rounded-lg overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 font-semibold text-zinc-800 flex justify-between items-center hover:bg-zinc-50 transition-colors text-sm">
+              Do I have to be in an engineering or CS class to join TSA?
+              <span class="text-primary font-bold text-lg accordion-icon">+</span>
+            </button>
+            <div class="accordion-body px-5 pb-4 text-sm text-zinc-600">
+              No. TSA is open to any MCHS student in grades 9–12 who is interested in technology, engineering, design, or computer science. Students enrolled in our Engineering or CS Pathway courses get the most overlap with our competitive events, but it isn't required.
+            </div>
+          </div>
+          <div class="border border-zinc-200 rounded-lg overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 font-semibold text-zinc-800 flex justify-between items-center hover:bg-zinc-50 transition-colors text-sm">
+              Is there a GPA requirement?
+              <span class="text-primary font-bold text-lg accordion-icon">+</span>
+            </button>
+            <div class="accordion-body px-5 pb-4 text-sm text-zinc-600">
+              TSA does not have a GPA cutoff for membership. Members are expected to maintain good academic standing and good behavior to represent MCHS at competitions and community events.
+            </div>
+          </div>
+          <div class="border border-zinc-200 rounded-lg overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 font-semibold text-zinc-800 flex justify-between items-center hover:bg-zinc-50 transition-colors text-sm">
+              Do I have to compete?
+              <span class="text-primary font-bold text-lg accordion-icon">+</span>
+            </button>
+            <div class="accordion-body px-5 pb-4 text-sm text-zinc-600">
+              Competition is encouraged but optional. Many members participate only in chapter meetings, maker projects, and workshops. If you do compete, you'll choose from 70+ events ranging from on-site problem-solving to long-term team projects you build across the year.
+            </div>
+          </div>
+          <div class="border border-zinc-200 rounded-lg overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 font-semibold text-zinc-800 flex justify-between items-center hover:bg-zinc-50 transition-colors text-sm">
+              How much does it cost?
+              <span class="text-primary font-bold text-lg accordion-icon">+</span>
+            </button>
+            <div class="accordion-body px-5 pb-4 text-sm text-zinc-600">
+              Annual chapter and national dues are $20. Conference travel (State, Nationals) is covered by chapter fundraising and partial scholarships — no member is turned away for inability to pay.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===== OFFICERS & SPONSORS ===== -->
+    <section id="panel-members" class="section-panel fade-in">
+      <div class="mb-8">
+        <h3 class="text-2xl font-bold text-zinc-900 mb-1">Officers &amp; Sponsors</h3>
+        <div class="h-1 w-16 rounded bg-scarlet"></div>
+      </div>
+      <h4 class="text-lg font-bold text-zinc-900 mb-4">Faculty Advisors</h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+        <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+          <div class="h-2 bg-scarlet"></div>
+          <div class="p-6">
+            <div class="flex items-start gap-4 mb-5">
+              <div class="w-14 h-14 rounded-full bg-primary flex items-center justify-center text-white font-bold shrink-0">JM</div>
+              <div>
+                <h5 class="font-bold text-zinc-900">Mr. Jason Morgan</h5>
+                <span class="text-xs bg-primary text-white px-2 py-0.5 rounded font-bold uppercase tracking-wider">Lead Advisor / Engineering</span>
+              </div>
+            </div>
+            <p class="text-sm text-zinc-600 mb-4">Mr. Morgan has advised the McCreary Central TSA chapter for 6 years. He teaches Engineering Design, PLTW Principles of Engineering, and coordinates Nationals travel.</p>
+            <div class="space-y-2 text-sm text-zinc-700">
+              <div class="flex items-center gap-2"><span>✉</span><a href="mailto:jmorgan@mccreary.k12.ky.us" class="text-primary hover:underline">jmorganATmccreary.k12.ky.us</a></div>
+              <div class="flex items-center gap-2"><span>📞</span><span>(606) 376-2991 ext. 207</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+          <div class="h-2 bg-scarlet"></div>
+          <div class="p-6">
+            <div class="flex items-start gap-4 mb-5">
+              <div class="w-14 h-14 rounded-full bg-scarlet flex items-center justify-center text-white font-bold shrink-0">EL</div>
+              <div>
+                <h5 class="font-bold text-zinc-900">Ms. Erin Lambert</h5>
+                <span class="text-xs bg-scarlet text-white px-2 py-0.5 rounded font-bold uppercase tracking-wider">Co-Advisor / Computer Science</span>
+              </div>
+            </div>
+            <p class="text-sm text-zinc-600 mb-4">Ms. Lambert coaches our software, webmaster, and cybersecurity teams and runs the chapter's coding workshops. She also teaches AP Computer Science Principles and Intro to Programming.</p>
+            <div class="space-y-2 text-sm text-zinc-700">
+              <div class="flex items-center gap-2"><span>✉</span><a href="mailto:elambert@mccreary.k12.ky.us" class="text-primary hover:underline">elambertATmccreary.k12.ky.us</a></div>
+              <div class="flex items-center gap-2"><span>📞</span><span>(606) 376-2991 ext. 210</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h4 class="text-lg font-bold text-zinc-900 mb-4">2025–2026 Chapter Officers</h4>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-10">
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-primary mx-auto flex items-center justify-center text-white font-bold mb-2">P</div>
+          <p class="font-bold text-zinc-900 text-sm">President</p>
+          <p class="text-xs text-zinc-500 mt-0.5">12th Grade</p>
+        </div>
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-primary mx-auto flex items-center justify-center text-white font-bold mb-2">VP</div>
+          <p class="font-bold text-zinc-900 text-sm">Vice President</p>
+          <p class="text-xs text-zinc-500 mt-0.5">11th Grade</p>
+        </div>
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-scarlet mx-auto flex items-center justify-center text-white font-bold mb-2">S</div>
+          <p class="font-bold text-zinc-900 text-sm">Secretary</p>
+          <p class="text-xs text-zinc-500 mt-0.5">12th Grade</p>
+        </div>
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-scarlet mx-auto flex items-center justify-center text-white font-bold mb-2">T</div>
+          <p class="font-bold text-zinc-900 text-sm">Treasurer</p>
+          <p class="text-xs text-zinc-500 mt-0.5">11th Grade</p>
+        </div>
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-scarlet mx-auto flex items-center justify-center text-white font-bold mb-2">R</div>
+          <p class="font-bold text-zinc-900 text-sm">Reporter</p>
+          <p class="text-xs text-zinc-500 mt-0.5">10th Grade</p>
+        </div>
+      </div>
+      <div class="bg-primary rounded-lg p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 border border-scarlet/40">
+        <div>
+          <h4 class="text-xl font-bold mb-1 text-white">Learning to Lead in a Technical World.</h4>
+          <p class="text-white/70 text-sm">Build the projects, certifications, and network that put you ahead before college — and stand out on every STEM application.</p>
+        </div>
+        <button onclick="showSection('signup'); setTimeout(()=>document.getElementById('signup-anchor').scrollIntoView({behavior:'smooth'}),50)"
+          class="shrink-0 bg-scarlet text-white px-6 py-3 font-bold text-sm uppercase tracking-wider rounded hover:opacity-90 transition-opacity">
+          Join TSA
+        </button>
+      </div>
+    </section>
+    <!-- ===== APPLY ===== -->
+    <section id="panel-signup" class="section-panel fade-in">
+      <div id="signup-anchor" class="mb-8">
+        <h3 class="text-2xl font-bold text-zinc-900 mb-1">TSA Membership Form</h3>
+        <div class="h-1 w-16 rounded bg-scarlet"></div>
+        <p class="mt-3 text-zinc-600">
+          Ready to join TSA? Fill out this interest form. Mr. Morgan will follow up with the membership packet, dues information, and your first meeting reminder.
+        </p>
+      </div>
+      <!-- Info cards -->
+      <div class="flex flex-col sm:flex-row gap-4 mb-8">
+        <div class="flex-1 bg-zinc-50 border border-zinc-200 rounded-lg p-4 flex items-center gap-3">
+          <span class="text-2xl">📅</span>
+          <div><p class="font-bold text-zinc-900 text-sm">Membership Window</p><p class="text-xs text-zinc-600">Open August – November (rolling)</p></div>
+        </div>
+        <div class="flex-1 bg-zinc-50 border border-zinc-200 rounded-lg p-4 flex items-center gap-3">
+          <span class="text-2xl">📍</span>
+          <div><p class="font-bold text-zinc-900 text-sm">Submit To</p><p class="text-xs text-zinc-600">Mr. Morgan, Room 207</p></div>
+        </div>
+        <div class="flex-1 bg-zinc-50 border border-zinc-200 rounded-lg p-4 flex items-center gap-3">
+          <span class="text-2xl">📋</span>
+          <div><p class="font-bold text-zinc-900 text-sm">Requirements</p><p class="text-xs text-zinc-600">Grades 9–12 · $20 dues · Good standing</p></div>
+        </div>
+      </div>
+      <!-- Success -->
+      <div id="signup-success" class="hidden text-center py-16 bg-white border border-zinc-200 rounded-lg fade-in">
+        <div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-white text-2xl mx-auto mb-5">⚙</div>
+        <h4 class="text-xl font-bold text-zinc-900 mb-2">Form Received!</h4>
+        <p class="text-zinc-600 max-w-md mx-auto mb-6">Welcome to TSA! Mr. Morgan will reach out with the membership packet and next steps.</p>
+        <button onclick="resetSignupForm()" class="px-6 py-2.5 bg-primary font-bold text-sm uppercase tracking-wider text-white rounded hover:opacity-90 transition-opacity">
+          Submit Another Entry
+        </button>
+      </div>
+      <!-- Form -->
+      <form id="signup-form" onsubmit="handleSignupSubmit(event)" class="bg-white border border-zinc-200 rounded-lg overflow-hidden">
+        <div class="px-6 py-4 border-b border-zinc-100 bg-primary/5">
+          <h5 class="font-bold text-sm uppercase tracking-wider text-primary">Student Information</h5>
+        </div>
+        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Full Name <span class="text-scarlet">*</span></label>
+            <input required name="name" type="text" placeholder="First and Last Name"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Grade Level <span class="text-scarlet">*</span></label>
+            <select required name="grade" class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm bg-white">
+              <option value="">Select Grade</option>
+              <option>9th Grade</option>
+              <option>10th Grade</option>
+              <option>11th Grade</option>
+              <option>12th Grade</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">STEM Class Enrolled</label>
+            <select name="stemclass" class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm bg-white">
+              <option value="">None / Not Currently Enrolled</option>
+              <option>Intro to Engineering Design</option>
+              <option>Principles of Engineering</option>
+              <option>Intro to Programming</option>
+              <option>AP Computer Science Principles</option>
+              <option>Digital Electronics</option>
+              <option>Architecture / CAD</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Email Address <span class="text-scarlet">*</span></label>
+            <input required name="email" type="email" placeholder="student@mccreary.k12.ky.us"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm" />
+          </div>
+        </div>
+        <div class="px-6 py-4 border-t border-b border-zinc-100 bg-primary/5">
+          <h5 class="font-bold text-sm uppercase tracking-wider text-primary">Career &amp; Competition Interest</h5>
+        </div>
+        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Career Interest <span class="text-scarlet">*</span></label>
+            <select required name="career" class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm bg-white">
+              <option value="">Select an Option</option>
+              <option>Software Engineering</option>
+              <option>Mechanical / Aerospace Engineering</option>
+              <option>Electrical Engineering</option>
+              <option>Civil Engineering / Architecture</option>
+              <option>Cybersecurity</option>
+              <option>Game Design / Digital Media</option>
+              <option>Robotics / Automation</option>
+              <option>Biomedical Engineering</option>
+              <option>Still Exploring</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Competitive Event Interest</label>
+            <select name="event" class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm bg-white">
+              <option value="">Open to Suggestions</option>
+              <option>Software Development</option>
+              <option>Webmaster</option>
+              <option>VEX Robotics</option>
+              <option>Engineering Design</option>
+              <option>CAD Architecture</option>
+              <option>Cybersecurity</option>
+              <option>Video Game Design</option>
+              <option>Prefer Not to Compete</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Prior Tech Experience</label>
+            <select name="exp" class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm bg-white">
+              <option value="">None / Beginner</option>
+              <option>Some Coding (Scratch / Python)</option>
+              <option>Some CAD (Tinkercad / Fusion 360)</option>
+              <option>Robotics (VEX / FIRST / FRC)</option>
+              <option>Advanced — multiple areas</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Other Clubs / Activities</label>
+            <input name="activities" type="text" placeholder="e.g. Band, FFA, Beta Club"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Why do you want to join TSA?</label>
+            <textarea name="notes" rows="4" placeholder="Tell us about your interest in technology and engineering, what you hope to build or learn, and what you'd contribute to our chapter."
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm resize-none"></textarea>
+          </div>
+        </div>
+        <div class="px-6 py-5 border-t border-zinc-100 bg-zinc-50 flex items-center justify-between gap-4">
+          <p class="text-xs text-zinc-500">Fields marked <span class="text-scarlet font-bold">*</span> are required.</p>
+          <button type="submit"
+            class="bg-scarlet text-white px-8 py-3 font-bold text-sm uppercase tracking-wider rounded hover:opacity-90 transition-opacity">
+            Submit Form
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <!-- Footer -->
+  <footer class="bg-zinc-900 text-white mt-16">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 bg-scarlet/30 rounded-full border border-scarlet/60 flex items-center justify-center text-scarlet font-bold text-xs">MC</div>
+          <div>
+            <p class="font-bold">McCreary Central High School</p>
+            <p class="text-zinc-400 text-xs">A Great Place to Learn</p>
+          </div>
+        </div>
+        <p class="text-zinc-400 text-xs leading-relaxed">McCreary County School District<br/>
+          Pine Knot, KY 42635</p>
+      </div>
+      <div>
+        <p class="font-bold text-white mb-3 uppercase tracking-wider text-xs">TSA Contact</p>
+        <p class="text-zinc-400">Mr. Jason Morgan — Advisor</p>
+        <p class="text-zinc-400">jmorganATmccreary.k12.ky.us</p>
+        <p class="text-zinc-400">(606) 376-2991 ext. 207</p>
+        <p class="text-zinc-400 mt-2">Meetings: 2nd &amp; 4th Thu · 3:30–5:00 PM</p>
+      </div>
+      <div>
+        <p class="font-bold text-white mb-3 uppercase tracking-wider text-xs">Quick Links</p>
+        <ul class="space-y-1 text-zinc-400">
+          <li><a href="https://tsaweb.org" target="_blank" class="hover:text-scarlet transition-colors">National TSA</a></li>
+          <li><a href="https://kentuckytsa.org" target="_blank" class="hover:text-scarlet transition-colors">Kentucky TSA</a></li>
+          <li><a href="https://www.mccreary.k12.ky.us/" target="_blank" class="hover:text-scarlet transition-colors">District Website</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-zinc-800 py-4 text-center text-xs text-zinc-500">
+      &copy; 2025–2026 McCreary County School District. All rights reserved.
+    </div>
+  </footer>
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('.section-panel').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.style.backgroundColor = 'rgba(255,255,255,0.15)';
+        btn.style.boxShadow = '';
+        btn.style.color = '#ffffff';
+        btn.classList.remove('bg-scarlet');
+      });
+      const panel = document.getElementById('panel-' + id);
+      const btn   = document.getElementById('tab-' + id);
+      if (panel) panel.classList.add('active');
+      if (btn) {
+        btn.style.backgroundColor = '#C8102E';
+        btn.style.color = '#ffffff';
+        btn.style.boxShadow = '0 4px 12px rgba(0,0,0,0.2)';
+      }
+    }
+    function toggleAccordion(btn) {
+      const body = btn.nextElementSibling;
+      const icon = btn.querySelector('.accordion-icon');
+      const isOpen = body.classList.contains('open');
+      document.querySelectorAll('.accordion-body.open').forEach(el => {
+        el.classList.remove('open');
+        el.previousElementSibling.querySelector('.accordion-icon').textContent = '+';
+      });
+      if (!isOpen) {
+        body.classList.add('open');
+        icon.textContent = '−';
+      }
+    }
+    function handleSignupSubmit(e) {
+      e.preventDefault();
+      document.getElementById('signup-form').classList.add('hidden');
+      document.getElementById('signup-success').classList.remove('hidden');
+      document.getElementById('signup-anchor').scrollIntoView({ behavior: 'smooth' });
+    }
+    function resetSignupForm() {
+      document.getElementById('signup-form').reset();
+      document.getElementById('signup-form').classList.remove('hidden');
+      document.getElementById('signup-success').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
