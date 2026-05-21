@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FFA – McCreary Central High School</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#002F6C', /* FFA National Blue */
+            gold:    '#FFC425', /* FFA Corn Gold */
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .section-panel { display: none; }
+    .section-panel.active { display: block; }
+    .card { transition: box-shadow 0.2s, transform 0.2s; }
+    .card:hover { box-shadow: 0 10px 25px rgba(0,0,0,0.12); transform: translateY(-2px); }
+    input:focus, select:focus, textarea:focus { outline: none; box-shadow: 0 0 0 2px #002F6C55; border-color: #002F6C; }
+    .accordion-body { display: none; }
+    .accordion-body.open { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 0.3s ease; }
+    .spotlight {
+      background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(255,196,37,0.22) 0%, transparent 70%),
+                  linear-gradient(160deg, #002F6C 0%, #001a3d 100%);
+    }
+  </style>
+</head>
+<body class="bg-white text-zinc-900 min-h-screen flex flex-col">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-primary text-white py-2 px-4 flex items-center justify-between gap-4 text-xs font-medium">
+    <p class="truncate">
+      2024-2025 KY Summative Assessment Results&nbsp;|&nbsp;Proficient Reading: 41%&nbsp;|&nbsp;Distinguished Reading: 28%&nbsp;|&nbsp;Proficient Math: 34%&nbsp;|&nbsp;Distinguished Math: 22%
+    </p>
+    <a href="https://kyschoolreportcard.com" target="_blank"
+       class="shrink-0 bg-white text-primary font-bold text-[10px] uppercase tracking-wider px-3 py-1 hover:bg-gold hover:text-primary transition-colors">
+      See All Results
+    </a>
+  </div>
+
+  <!-- Header -->
+  <header class="px-4 md:px-8 py-5 flex flex-col md:flex-row justify-between items-center bg-white gap-4 border-b border-zinc-100">
+    <div class="flex items-center gap-5">
+      <div class="w-16 h-16 bg-primary/10 rounded-full border-2 border-primary flex items-center justify-center shrink-0">
+        <span class="text-primary font-bold text-lg tracking-tighter">MC</span>
+      </div>
+      <div>
+        <h1 class="text-xl md:text-2xl font-bold text-zinc-900">McCreary Central High School</h1>
+        <p class="text-primary text-sm italic font-medium">A Great Place to Learn</p>
+      </div>
+    </div>
+    <button onclick="showSection('signup'); setTimeout(()=>document.getElementById('signup-anchor').scrollIntoView({behavior:'smooth'}),50)"
+       class="bg-gold text-primary font-bold text-xs uppercase tracking-wider px-5 py-2.5 hover:opacity-90 transition-opacity">
+      Sign Up
+    </button>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="bg-primary sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <ul class="flex items-center justify-center overflow-x-auto">
+        <li><a href="#" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">Academics</a></li>
+        <li><a href="#" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">Students</a></li>
+        <li><a href="#" class="block px-4 py-4 text-white/100 bg-white/10 font-bold text-[11px] tracking-widest uppercase whitespace-nowrap border-b-2 border-gold">Clubs &amp; Activities</a></li>
+        <li><a href="#" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">Directory</a></li>
+        <li><a href="https://www.mccreary.k12.ky.us/" target="_blank" class="block px-4 py-4 text-white font-bold text-[11px] tracking-widest uppercase whitespace-nowrap hover:bg-white/10 transition-colors">District</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Breadcrumb -->
+  <div class="bg-zinc-50 border-b border-zinc-200 px-4 md:px-8 py-3">
+    <div class="max-w-7xl mx-auto">
+      <nav class="flex items-center gap-2 text-xs text-zinc-500">
+        <a href="#" class="text-primary hover:underline">Home</a>
+        <span>/</span>
+        <a href="#" class="text-primary hover:underline">Clubs &amp; Activities</a>
+        <span>/</span>
+        <span class="text-zinc-700 font-medium">FFA</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="relative overflow-hidden spotlight py-16 px-4 md:px-8">
+    <div class="relative max-w-7xl mx-auto text-white text-center">
+      <div class="inline-flex items-center gap-2 bg-gold text-primary px-3 py-1 text-xs font-bold uppercase tracking-widest mb-4 rounded">
+        <span>🌽</span> Clubs &amp; Activities
+      </div>
+      <h2 class="text-4xl md:text-6xl font-bold mb-3 tracking-tight">FFA</h2>
+      <p class="text-white/80 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+        Living to Serve. Learning to Do. Doing to Learn. Earning to Live. Join McCreary Central's FFA chapter and grow as a leader in agriculture, science, and community.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-6 mt-8 mb-10">
+        <div class="text-center">
+          <div class="text-3xl font-bold text-gold">75+</div>
+          <div class="text-white/70 text-xs uppercase tracking-wider mt-1">Active Members</div>
+        </div>
+        <div class="w-px bg-white/20 hidden sm:block"></div>
+        <div class="text-center">
+          <div class="text-3xl font-bold text-gold">Open</div>
+          <div class="text-white/70 text-xs uppercase tracking-wider mt-1">To All Grades</div>
+        </div>
+        <div class="w-px bg-white/20 hidden sm:block"></div>
+        <div class="text-center">
+          <div class="text-3xl font-bold text-gold">$10</div>
+          <div class="text-white/70 text-xs uppercase tracking-wider mt-1">Annual Dues</div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button id="tab-about" onclick="showSection('about')"
+          class="tab-btn px-6 py-3 font-bold text-sm uppercase tracking-wider rounded bg-gold text-primary">
+          About
+        </button>
+        <button id="tab-events" onclick="showSection('events')"
+          class="tab-btn px-6 py-3 font-bold text-sm uppercase tracking-wider rounded text-white border border-white/30"
+          style="background-color:rgba(255,255,255,0.15)">
+          Events &amp; Competitions
+        </button>
+        <button id="tab-members" onclick="showSection('members')"
+          class="tab-btn px-6 py-3 font-bold text-sm uppercase tracking-wider rounded text-white border border-white/30"
+          style="background-color:rgba(255,255,255,0.15)">
+          Officers &amp; Advisors
+        </button>
+        <button id="tab-signup" onclick="showSection('signup'); setTimeout(()=>document.getElementById('signup-anchor').scrollIntoView({behavior:'smooth'}),50)"
+          class="tab-btn px-6 py-3 font-bold text-sm uppercase tracking-wider rounded text-white border border-white/30"
+          style="background-color:rgba(255,255,255,0.15)">
+          Sign Up
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 md:px-8 py-12">
+
+    <!-- ===== ABOUT ===== -->
+    <section id="panel-about" class="section-panel active fade-in">
+      <div class="mb-8">
+        <h3 class="text-2xl font-bold text-zinc-900 mb-1">About FFA</h3>
+        <div class="h-1 w-16 rounded bg-gold"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-5 text-zinc-700 leading-relaxed">
+          <p>
+            The McCreary Central FFA Chapter is part of the National FFA Organization, a student-led group that prepares members for leadership and careers in the science, business, and technology of agriculture.
+          </p>
+          <p>
+            Students take part in hands-on Supervised Agricultural Experiences (SAE), Career Development Events (CDE), livestock shows, public speaking contests, community service projects, and leadership conferences across Kentucky and the nation.
+          </p>
+          <p>
+            Whether you live on a farm or have never set foot in a barn, FFA has a place for you. Our chapter builds confidence, work ethic, and lifelong friendships rooted in service and stewardship.
+          </p>
+
+          <div class="mt-8">
+            <h4 class="text-lg font-bold text-zinc-900 mb-4">What We Offer</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">🐄</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Livestock &amp; Shows</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Beef, swine, sheep, goats and county fair showmanship.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">🌽</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Crops &amp; Soils</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Agronomy, soil judging, and plant science CDEs.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">🎤</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Public Speaking</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Creed, prepared, and extemporaneous speaking contests.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">🌲</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Forestry &amp; Wildlife</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Tree ID, timber cruising, and wildlife management.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">🔧</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Ag Mechanics</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Welding, small engines, and shop projects.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 bg-zinc-50 rounded-lg p-4 border border-zinc-200 card">
+                <span class="text-2xl shrink-0">🤝</span>
+                <div>
+                  <p class="font-semibold text-zinc-800 text-sm">Community Service</p>
+                  <p class="text-xs text-zinc-600 mt-0.5">Food drives, trail clean-ups, and Ag literacy days.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-5">
+          <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+            <div class="bg-primary px-5 py-3">
+              <h5 class="text-white font-bold text-sm uppercase tracking-wider">Meeting Info</h5>
+            </div>
+            <div class="p-5 space-y-3 text-sm text-zinc-700">
+              <div class="flex gap-3"><span class="shrink-0">📅</span><div><span class="font-semibold">Day:</span> 1st &amp; 3rd Tuesday</div></div>
+              <div class="flex gap-3"><span class="shrink-0">🕐</span><div><span class="font-semibold">Time:</span> 3:30 PM – 4:30 PM</div></div>
+              <div class="flex gap-3"><span class="shrink-0">📍</span><div><span class="font-semibold">Location:</span> Ag Building / Greenhouse</div></div>
+              <div class="flex gap-3"><span class="shrink-0">💰</span><div><span class="font-semibold">Dues:</span> $10 per year</div></div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+            <div class="bg-primary px-5 py-3">
+              <h5 class="text-white font-bold text-sm uppercase tracking-wider">Chapter Advisor</h5>
+            </div>
+            <div class="p-5">
+              <div class="flex items-center gap-4 mb-4">
+                <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white font-bold shrink-0">SH</div>
+                <div>
+                  <p class="font-bold text-zinc-900">Mr. Samuel Hatfield</p>
+                  <span class="text-xs bg-gold text-primary px-2 py-0.5 rounded font-bold uppercase tracking-wider">FFA Advisor</span>
+                </div>
+              </div>
+              <div class="space-y-2 text-sm text-zinc-700">
+                <div class="flex items-center gap-2">
+                  <span>✉</span>
+                  <a href="mailto:shatfield@mccreary.k12.ky.us" class="text-primary hover:underline">shatfieldATmccreary.k12.ky.us</a>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span>📞</span>
+                  <span>(606) 376-2991 ext. 220</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-gold rounded-lg p-5 text-primary text-center">
+            <div class="text-3xl mb-2">🌽</div>
+            <p class="font-bold text-sm mb-1">Ready to join FFA?</p>
+            <p class="text-primary/80 text-xs mb-4">Sign up today — no farming experience required!</p>
+            <button onclick="showSection('signup'); setTimeout(()=>document.getElementById('signup-anchor').scrollIntoView({behavior:'smooth'}),50)"
+              class="w-full py-2 bg-primary text-gold font-bold text-xs uppercase tracking-wider rounded hover:opacity-90 transition-opacity">
+              Sign Up Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EVENTS ===== -->
+    <section id="panel-events" class="section-panel fade-in">
+      <div class="mb-8">
+        <h3 class="text-2xl font-bold text-zinc-900 mb-1">Events &amp; Competitions</h3>
+        <div class="h-1 w-16 rounded bg-gold"></div>
+        <p class="mt-3 text-zinc-600">From the county fair to the National FFA Convention — here's where you'll see our chapter in action.</p>
+      </div>
+
+      <!-- Upcoming -->
+      <div class="rounded-lg overflow-hidden border border-zinc-200 shadow-sm mb-10">
+        <div class="bg-primary px-6 py-3 flex items-center gap-2">
+          <span class="text-gold text-sm font-bold uppercase tracking-wider">&#9733; Upcoming Event</span>
+        </div>
+        <div class="p-6 md:p-8 flex flex-col md:flex-row gap-8 items-start">
+          <div class="w-full md:w-48 h-48 shrink-0 rounded-lg flex flex-col items-center justify-center text-white text-center"
+               style="background: linear-gradient(135deg,#002F6C,#001a3d);">
+            <div class="text-5xl mb-2">🚜</div>
+            <p class="font-bold text-sm uppercase tracking-wide">Spring 2026</p>
+            <p class="text-white/70 text-xs">Field Day</p>
+          </div>
+          <div class="flex-1">
+            <div class="inline-block bg-gold text-primary text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded mb-3">Regional CDE</div>
+            <h4 class="text-2xl font-bold text-zinc-900 mb-2">Region 12 Spring Field Day</h4>
+            <p class="text-zinc-600 text-sm leading-relaxed mb-4">
+              Our chapter will compete in livestock judging, forestry, soil evaluation, and Creed speaking. Top finishers advance to the Kentucky FFA State Convention in Louisville.
+            </p>
+            <div class="flex flex-wrap gap-4 text-sm text-zinc-700 mb-5">
+              <div class="flex items-center gap-2"><span>📅</span><span><strong>Date:</strong> April 11, 2026</span></div>
+              <div class="flex items-center gap-2"><span>📍</span><span><strong>Venue:</strong> Somerset Community College</span></div>
+              <div class="flex items-center gap-2"><span>🎟️</span><span><strong>Cost:</strong> Free for Members</span></div>
+            </div>
+            <button onclick="showSection('signup'); setTimeout(()=>document.getElementById('signup-anchor').scrollIntoView({behavior:'smooth'}),50)"
+              class="bg-primary text-white px-5 py-2.5 font-bold text-xs uppercase tracking-wider rounded hover:opacity-90 transition-opacity">
+              Sign Up to Compete
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Past Events -->
+      <h4 class="text-lg font-bold text-zinc-900 mb-4">Recent Events</h4>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <div class="card bg-white border border-zinc-200 rounded-lg overflow-hidden" style="border-top:3px solid #002F6C">
+          <div class="bg-zinc-50 h-32 flex items-center justify-center text-5xl">🐖</div>
+          <div class="p-5">
+            <span class="text-xs font-bold text-primary uppercase tracking-wider">Fall 2025 — County Fair</span>
+            <h5 class="font-bold text-zinc-900 mt-1 mb-1">McCreary County Livestock Show</h5>
+            <p class="text-xs text-zinc-600">Five members placed in showmanship including a Grand Champion swine. September 6, 2025.</p>
+          </div>
+        </div>
+
+        <div class="card bg-white border border-zinc-200 rounded-lg overflow-hidden" style="border-top:3px solid #002F6C">
+          <div class="bg-zinc-50 h-32 flex items-center justify-center text-5xl">🏆</div>
+          <div class="p-5">
+            <span class="text-xs font-bold text-primary uppercase tracking-wider">Fall 2025 — National</span>
+            <h5 class="font-bold text-zinc-900 mt-1 mb-1">National FFA Convention</h5>
+            <p class="text-xs text-zinc-600">Eight members traveled to Indianapolis for sessions, tours, and the National Days of Service. October 29 – Nov 1, 2025.</p>
+          </div>
+        </div>
+
+        <div class="card bg-white border border-zinc-200 rounded-lg overflow-hidden" style="border-top:3px solid #002F6C">
+          <div class="bg-zinc-50 h-32 flex items-center justify-center text-5xl">🌳</div>
+          <div class="p-5">
+            <span class="text-xs font-bold text-primary uppercase tracking-wider">Fall 2025 — CDE</span>
+            <h5 class="font-bold text-zinc-900 mt-1 mb-1">Regional Forestry CDE</h5>
+            <p class="text-xs text-zinc-600">Our forestry team placed 2nd of 14 chapters in tree ID and timber cruising. October 18, 2025.</p>
+          </div>
+        </div>
+
+        <div class="card bg-white border border-zinc-200 rounded-lg overflow-hidden" style="border-top:3px solid #002F6C">
+          <div class="bg-zinc-50 h-32 flex items-center justify-center text-5xl">🥫</div>
+          <div class="p-5">
+            <span class="text-xs font-bold text-primary uppercase tracking-wider">2024–25 — Service</span>
+            <h5 class="font-bold text-zinc-900 mt-1 mb-1">Food For America Drive</h5>
+            <p class="text-xs text-zinc-600">Collected 1,200+ lbs of food and supplies for the McCreary Outreach Pantry during November 2024.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FAQ -->
+      <div class="mt-12">
+        <h4 class="text-lg font-bold text-zinc-900 mb-5">Frequently Asked Questions</h4>
+        <div class="space-y-2">
+
+          <div class="border border-zinc-200 rounded-lg overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 font-semibold text-zinc-800 flex justify-between items-center hover:bg-zinc-50 transition-colors text-sm">
+              Do I need to live on a farm to join FFA?
+              <span class="text-primary font-bold text-lg accordion-icon">+</span>
+            </button>
+            <div class="accordion-body px-5 pb-4 text-sm text-zinc-600">
+              Not at all. Today's FFA includes students interested in agribusiness, biotechnology, environmental science, mechanics, marketing, and more. About half of our members have no farm background when they join.
+            </div>
+          </div>
+
+          <div class="border border-zinc-200 rounded-lg overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 font-semibold text-zinc-800 flex justify-between items-center hover:bg-zinc-50 transition-colors text-sm">
+              What is an SAE?
+              <span class="text-primary font-bold text-lg accordion-icon">+</span>
+            </button>
+            <div class="accordion-body px-5 pb-4 text-sm text-zinc-600">
+              A Supervised Agricultural Experience is a hands-on project members complete outside of class — like raising an animal, running a small business, working an Ag-related job, or doing research. SAEs unlock awards, scholarships, and the American FFA Degree.
+            </div>
+          </div>
+
+          <div class="border border-zinc-200 rounded-lg overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 font-semibold text-zinc-800 flex justify-between items-center hover:bg-zinc-50 transition-colors text-sm">
+              Do I need to take an Ag class to be in FFA?
+              <span class="text-primary font-bold text-lg accordion-icon">+</span>
+            </button>
+            <div class="accordion-body px-5 pb-4 text-sm text-zinc-600">
+              Yes — FFA membership requires current or recent enrollment in an agricultural education course at MCHS. Talk to Mr. Hatfield about adding an Ag elective to next semester's schedule.
+            </div>
+          </div>
+
+          <div class="border border-zinc-200 rounded-lg overflow-hidden">
+            <button onclick="toggleAccordion(this)" class="w-full text-left px-5 py-4 font-semibold text-zinc-800 flex justify-between items-center hover:bg-zinc-50 transition-colors text-sm">
+              Can I join mid-year?
+              <span class="text-primary font-bold text-lg accordion-icon">+</span>
+            </button>
+            <div class="accordion-body px-5 pb-4 text-sm text-zinc-600">
+              Yes. New members are welcome any time during the school year, though most CDEs and award programs are easier to join at the start of the fall semester.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OFFICERS & ADVISORS ===== -->
+    <section id="panel-members" class="section-panel fade-in">
+      <div class="mb-8">
+        <h3 class="text-2xl font-bold text-zinc-900 mb-1">Officers &amp; Advisors</h3>
+        <div class="h-1 w-16 rounded bg-gold"></div>
+      </div>
+
+      <h4 class="text-lg font-bold text-zinc-900 mb-4">Faculty &amp; Advisors</h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+
+        <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+          <div class="h-2 bg-primary"></div>
+          <div class="p-6">
+            <div class="flex items-start gap-4 mb-5">
+              <div class="w-14 h-14 rounded-full bg-primary flex items-center justify-center text-white font-bold shrink-0">SH</div>
+              <div>
+                <h5 class="font-bold text-zinc-900">Mr. Samuel Hatfield</h5>
+                <span class="text-xs bg-primary text-white px-2 py-0.5 rounded font-bold uppercase tracking-wider">FFA Advisor / Ag Ed</span>
+              </div>
+            </div>
+            <p class="text-sm text-zinc-600 mb-4">Mr. Hatfield has led the McCreary Central FFA chapter for 9 years. A UK College of Agriculture graduate, he specializes in animal science and Ag mechanics.</p>
+            <div class="space-y-2 text-sm text-zinc-700">
+              <div class="flex items-center gap-2"><span>✉</span><a href="mailto:shatfield@mccreary.k12.ky.us" class="text-primary hover:underline">shatfieldATmccreary.k12.ky.us</a></div>
+              <div class="flex items-center gap-2"><span>📞</span><span>(606) 376-2991 ext. 220</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden shadow-sm">
+          <div class="h-2 bg-primary"></div>
+          <div class="p-6">
+            <div class="flex items-start gap-4 mb-5">
+              <div class="w-14 h-14 rounded-full bg-gold flex items-center justify-center text-primary font-bold shrink-0">RC</div>
+              <div>
+                <h5 class="font-bold text-zinc-900">Ms. Rachel Combs</h5>
+                <span class="text-xs bg-gold text-primary px-2 py-0.5 rounded font-bold uppercase tracking-wider">Assistant Advisor / Horticulture</span>
+              </div>
+            </div>
+            <p class="text-sm text-zinc-600 mb-4">Ms. Combs manages the school greenhouse program and coaches the floriculture and nursery/landscape CDE teams.</p>
+            <div class="space-y-2 text-sm text-zinc-700">
+              <div class="flex items-center gap-2"><span>✉</span><a href="mailto:rcombs@mccreary.k12.ky.us" class="text-primary hover:underline">rcombsATmccreary.k12.ky.us</a></div>
+              <div class="flex items-center gap-2"><span>📞</span><span>(606) 376-2991 ext. 221</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <h4 class="text-lg font-bold text-zinc-900 mb-4">2025–2026 Chapter Officers</h4>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-10">
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-primary mx-auto flex items-center justify-center text-white font-bold mb-2">P</div>
+          <p class="font-bold text-zinc-900 text-sm">President</p>
+          <p class="text-xs text-zinc-500 mt-0.5">12th Grade</p>
+        </div>
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-primary mx-auto flex items-center justify-center text-white font-bold mb-2">VP</div>
+          <p class="font-bold text-zinc-900 text-sm">Vice President</p>
+          <p class="text-xs text-zinc-500 mt-0.5">11th Grade</p>
+        </div>
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-gold mx-auto flex items-center justify-center text-primary font-bold mb-2">S</div>
+          <p class="font-bold text-zinc-900 text-sm">Secretary</p>
+          <p class="text-xs text-zinc-500 mt-0.5">12th Grade</p>
+        </div>
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-gold mx-auto flex items-center justify-center text-primary font-bold mb-2">T</div>
+          <p class="font-bold text-zinc-900 text-sm">Treasurer</p>
+          <p class="text-xs text-zinc-500 mt-0.5">11th Grade</p>
+        </div>
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-gold mx-auto flex items-center justify-center text-primary font-bold mb-2">R</div>
+          <p class="font-bold text-zinc-900 text-sm">Reporter</p>
+          <p class="text-xs text-zinc-500 mt-0.5">10th Grade</p>
+        </div>
+        <div class="text-center bg-zinc-50 border border-zinc-200 rounded-lg p-4">
+          <div class="w-12 h-12 rounded-full bg-gold mx-auto flex items-center justify-center text-primary font-bold mb-2">Sn</div>
+          <p class="font-bold text-zinc-900 text-sm">Sentinel</p>
+          <p class="text-xs text-zinc-500 mt-0.5">10th Grade</p>
+        </div>
+      </div>
+
+      <div class="bg-primary rounded-lg p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <h4 class="text-xl font-bold mb-1">Wear the blue jacket.</h4>
+          <p class="text-white/80 text-sm">Become part of a 100-year tradition of leadership, service, and personal growth. Meetings 1st &amp; 3rd Tuesday at 3:30 PM in the Ag Building.</p>
+        </div>
+        <button onclick="showSection('signup'); setTimeout(()=>document.getElementById('signup-anchor').scrollIntoView({behavior:'smooth'}),50)"
+          class="shrink-0 bg-gold text-primary px-6 py-3 font-bold text-sm uppercase tracking-wider rounded hover:opacity-90 transition-opacity">
+          Sign Up
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== SIGN UP ===== -->
+    <section id="panel-signup" class="section-panel fade-in">
+      <div id="signup-anchor" class="mb-8">
+        <h3 class="text-2xl font-bold text-zinc-900 mb-1">FFA Sign-Up</h3>
+        <div class="h-1 w-16 rounded bg-gold"></div>
+        <p class="mt-3 text-zinc-600">
+          Interested in joining FFA? Fill out this form to get placed on our contact list for meetings, CDE tryouts, and chapter events.
+        </p>
+      </div>
+
+      <!-- Info cards -->
+      <div class="flex flex-col sm:flex-row gap-4 mb-8">
+        <div class="flex-1 bg-zinc-50 border border-zinc-200 rounded-lg p-4 flex items-center gap-3">
+          <span class="text-2xl">📅</span>
+          <div><p class="font-bold text-zinc-900 text-sm">First Meeting</p><p class="text-xs text-zinc-600">August 19, 2026 · 3:30 PM</p></div>
+        </div>
+        <div class="flex-1 bg-zinc-50 border border-zinc-200 rounded-lg p-4 flex items-center gap-3">
+          <span class="text-2xl">📍</span>
+          <div><p class="font-bold text-zinc-900 text-sm">Location</p><p class="text-xs text-zinc-600">MCHS Ag Building, Room 110</p></div>
+        </div>
+        <div class="flex-1 bg-zinc-50 border border-zinc-200 rounded-lg p-4 flex items-center gap-3">
+          <span class="text-2xl">🌽</span>
+          <div><p class="font-bold text-zinc-900 text-sm">What to Bring</p><p class="text-xs text-zinc-600">Notebook, a friend, and a willingness to learn</p></div>
+        </div>
+      </div>
+
+      <!-- Success -->
+      <div id="signup-success" class="hidden text-center py-16 bg-white border border-zinc-200 rounded-lg fade-in">
+        <div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-white text-2xl mx-auto mb-5">✓</div>
+        <h4 class="text-xl font-bold text-zinc-900 mb-2">Sign-Up Received!</h4>
+        <p class="text-zinc-600 max-w-md mx-auto mb-6">Thank you! Mr. Hatfield will reach out with meeting details and welcome information.</p>
+        <button onclick="resetSignupForm()" class="px-6 py-2.5 bg-primary font-bold text-sm uppercase tracking-wider text-white rounded hover:opacity-90 transition-opacity">
+          Submit Another Entry
+        </button>
+      </div>
+
+      <!-- Form -->
+      <form id="signup-form" onsubmit="handleSignupSubmit(event)" class="bg-white border border-zinc-200 rounded-lg overflow-hidden">
+
+        <div class="px-6 py-4 border-b border-zinc-100 bg-primary/5">
+          <h5 class="font-bold text-sm uppercase tracking-wider text-primary">Student Information</h5>
+        </div>
+        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Full Name <span class="text-primary">*</span></label>
+            <input required name="name" type="text" placeholder="First and Last Name"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Grade Level <span class="text-primary">*</span></label>
+            <select required name="grade" class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm bg-white">
+              <option value="">Select Grade</option>
+              <option>9th Grade</option>
+              <option>10th Grade</option>
+              <option>11th Grade</option>
+              <option>12th Grade</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Phone Number <span class="text-primary">*</span></label>
+            <input required name="phone" type="tel" placeholder="(606) 555-0000"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Email Address <span class="text-primary">*</span></label>
+            <input required name="email" type="email" placeholder="student@mccreary.k12.ky.us"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm" />
+          </div>
+        </div>
+
+        <div class="px-6 py-4 border-t border-b border-zinc-100 bg-primary/5">
+          <h5 class="font-bold text-sm uppercase tracking-wider text-primary">FFA Interests</h5>
+        </div>
+        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Primary Interest Area <span class="text-primary">*</span></label>
+            <select required name="interest" class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm bg-white">
+              <option value="">Select an Option</option>
+              <option>Livestock &amp; Showmanship</option>
+              <option>Crops, Soils &amp; Agronomy</option>
+              <option>Horticulture &amp; Greenhouse</option>
+              <option>Forestry &amp; Wildlife</option>
+              <option>Ag Mechanics &amp; Welding</option>
+              <option>Public Speaking / Leadership</option>
+              <option>Open to Anything</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Currently Enrolled in an Ag Class? <span class="text-primary">*</span></label>
+            <select required name="agclass" class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm bg-white">
+              <option value="">Select an Option</option>
+              <option>Yes — this semester</option>
+              <option>Yes — next semester</option>
+              <option>Not yet, but I'd like to enroll</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">SAE Project Ideas (if any)</label>
+            <input name="sae" type="text" placeholder="e.g. Show steer, lawn care business, greenhouse"
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Prior Ag / 4-H Experience</label>
+            <select name="experience" class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm bg-white">
+              <option value="">None / First-Timer</option>
+              <option>1 Year</option>
+              <option>2–3 Years</option>
+              <option>4+ Years</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-sm font-semibold text-zinc-700 mb-1.5">Additional Notes or Questions</label>
+            <textarea name="notes" rows="4" placeholder="Tell us anything else we should know — animals you raise, scheduling conflicts, questions for Mr. Hatfield, etc."
+              class="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm resize-none"></textarea>
+          </div>
+        </div>
+
+        <div class="px-6 py-5 border-t border-zinc-100 bg-zinc-50 flex items-center justify-between gap-4">
+          <p class="text-xs text-zinc-500">Fields marked <span class="text-primary font-bold">*</span> are required.</p>
+          <button type="submit"
+            class="bg-primary text-white px-8 py-3 font-bold text-sm uppercase tracking-wider rounded hover:opacity-90 transition-opacity">
+            Submit Registration
+          </button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-zinc-900 text-white mt-16">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 bg-primary/40 rounded-full border border-primary/60 flex items-center justify-center text-white font-bold text-xs">MC</div>
+          <div>
+            <p class="font-bold">McCreary Central High School</p>
+            <p class="text-zinc-400 text-xs">A Great Place to Learn</p>
+          </div>
+        </div>
+        <p class="text-zinc-400 text-xs leading-relaxed">McCreary County School District<br/>
+          Pine Knot, KY 42635</p>
+      </div>
+      <div>
+        <p class="font-bold text-white mb-3 uppercase tracking-wider text-xs">FFA Contact</p>
+        <p class="text-zinc-400">Mr. Samuel Hatfield, Advisor</p>
+        <p class="text-zinc-400">shatfieldATmccreary.k12.ky.us</p>
+        <p class="text-zinc-400">(606) 376-2991 ext. 220</p>
+        <p class="text-zinc-400 mt-2">Meetings: 1st &amp; 3rd Tue · 3:30–4:30 PM</p>
+      </div>
+      <div>
+        <p class="font-bold text-white mb-3 uppercase tracking-wider text-xs">Quick Links</p>
+        <ul class="space-y-1 text-zinc-400">
+          <li><a href="https://www.ffa.org" target="_blank" class="hover:text-gold transition-colors">National FFA</a></li>
+          <li><a href="https://www.kyffa.org" target="_blank" class="hover:text-gold transition-colors">Kentucky FFA</a></li>
+          <li><a href="https://www.mccreary.k12.ky.us/" target="_blank" class="hover:text-gold transition-colors">District Website</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-zinc-800 py-4 text-center text-xs text-zinc-500">
+      &copy; 2025–2026 McCreary County School District. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('.section-panel').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.style.backgroundColor = 'rgba(255,255,255,0.15)';
+        btn.style.boxShadow = '';
+        btn.style.color = '#ffffff';
+        btn.classList.remove('bg-gold');
+      });
+      const panel = document.getElementById('panel-' + id);
+      const btn   = document.getElementById('tab-' + id);
+      if (panel) panel.classList.add('active');
+      if (btn) {
+        btn.style.backgroundColor = '#FFC425';
+        btn.style.color = '#002F6C';
+        btn.style.boxShadow = '0 4px 12px rgba(0,0,0,0.2)';
+      }
+    }
+
+    function toggleAccordion(btn) {
+      const body = btn.nextElementSibling;
+      const icon = btn.querySelector('.accordion-icon');
+      const isOpen = body.classList.contains('open');
+      document.querySelectorAll('.accordion-body.open').forEach(el => {
+        el.classList.remove('open');
+        el.previousElementSibling.querySelector('.accordion-icon').textContent = '+';
+      });
+      if (!isOpen) {
+        body.classList.add('open');
+        icon.textContent = '−';
+      }
+    }
+
+    function handleSignupSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('signup-form');
+      const success = document.getElementById('signup-success');
+      form.classList.add('hidden');
+      success.classList.remove('hidden');
+    }
+
+    function resetSignupForm() {
+      const form = document.getElementById('signup-form');
+      const success = document.getElementById('signup-success');
+      form.reset();
+      form.classList.remove('hidden');
+      success.classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
